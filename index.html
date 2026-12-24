@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PythonPro 2.0 — از اولین خط کد تا حرفه‌ای شدن!</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060f; --bg2:#0a0f24; --card:rgba(20,25,55,.55);
+  --border:rgba(120,90,255,.25); --text:#e8eaf6; --muted:#9aa0c0;
+  --purple:#8b5cf6; --purple2:#a855f7; --blue:#3b82f6; --green:#22d3ee;
+  --shadow:0 8px 32px rgba(139,92,246,.25);
+  --success:#22c55e; --warning:#f59e0b; --danger:#ef4444;
+  --code-font:'Courier New',monospace;
+}
+[data-theme="light"]{
+  --bg:#f7f7fb; --bg2:#ffffff; --card:rgba(255,255,255,.85);
+  --border:rgba(139,92,246,.3); --text:#1a1a2e; --muted:#5a5a7a;
+  --shadow:0 8px 32px rgba(139,92,246,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;background:var(--bg);color:var(--text);
+  min-height:100vh;line-height:1.9;transition:background .3s,color .3s;
+  background-image:radial-gradient(1000px 500px at 90% -10%,rgba(139,92,246,.18),transparent),
+                   radial-gradient(800px 400px at 0% 100%,rgba(59,130,246,.15),transparent);
+  background-attachment:fixed;
+}
+a{color:var(--purple2);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.pp-logo{display:inline-flex;align-items:center;justify-content:center;
+  filter:drop-shadow(0 0 10px rgba(26,115,232,.55)) drop-shadow(0 0 18px rgba(251,188,4,.25));
+  transition:transform .3s,filter .3s}
+.pp-logo:hover{transform:scale(1.05) rotate(-2deg)}
+.pp-logo svg{width:100%;height:100%;display:block}
+.pp-logo.header-size{width:46px;height:46px}
+.pp-logo.hero-size{width:96px;height:96px;margin:0 auto 18px}
+.pp-logo.footer-size{width:40px;height:40px}
+.pp-logo.avatar-size{width:70px;height:70px;border-radius:16px;background:rgba(139,92,246,.12);padding:6px}
+header{position:sticky;top:0;z-index:100;backdrop-filter:blur(18px);
+  background:color-mix(in srgb,var(--bg) 75%,transparent);border-bottom:1px solid var(--border)}
+.nav{max-width:1280px;margin:auto;display:flex;align-items:center;gap:10px;padding:12px 20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;cursor:pointer}
+.logo small{display:block;font-size:.65rem;color:var(--muted);font-weight:400}
+.nav-links{display:flex;gap:4px;margin-right:auto;flex-wrap:wrap}
+.nav-links button{background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:7px 13px;border-radius:10px;font-size:.88rem;transition:.2s}
+.nav-links button:hover,.nav-links button.active{color:var(--text);border-color:var(--border);background:var(--card)}
+.icon-btn{background:var(--card);border:1px solid var(--border);color:var(--text);
+  width:40px;height:40px;border-radius:11px;font-size:1.1rem;display:grid;place-items:center;transition:.2s}
+.icon-btn:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.xp-pill{display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:20px;
+  background:linear-gradient(135deg,rgba(139,92,246,.25),rgba(59,130,246,.25));
+  border:1px solid var(--border);font-size:.75rem;font-weight:700}
+.xp-pill .lvl{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;
+  padding:2px 8px;border-radius:10px;font-size:.7rem}
+.streak-pill{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:20px;
+  background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);
+  font-size:.75rem;font-weight:700;color:#f59e0b}
+main{max-width:1280px;margin:auto;padding:26px 20px 80px}
+.page{display:none;animation:fade .35s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.glass{background:var(--card);border:1px solid var(--border);border-radius:18px;
+  backdrop-filter:blur(14px);box-shadow:var(--shadow)}
+.hero{padding:52px 34px;text-align:center;position:relative;overflow:hidden;margin-bottom:26px}
+.hero::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(600px 200px at 50% 0%,rgba(139,92,246,.25),transparent);pointer-events:none}
+.hero h1{font-size:2.3rem;margin-bottom:10px;
+  background:linear-gradient(90deg,var(--purple2),var(--blue),var(--green));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:12px;
+  border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:600;
+  font-size:.92rem;transition:.2s}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn.primary{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;border:none}
+.btn.green{background:linear-gradient(135deg,#059669,var(--green));color:#031014;border:none}
+.btn.danger{background:linear-gradient(135deg,#dc2626,#f97316);color:#fff;border:none}
+.btn.small{padding:6px 13px;font-size:.8rem}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{padding:20px;border-radius:16px;background:var(--card);border:1px solid var(--border);transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--purple)}
+.card h3{font-size:1.05rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.86rem}
+.stat{text-align:center;padding:22px 10px}
+.stat .num{font-size:2rem;font-weight:800;
+  background:linear-gradient(90deg,var(--purple2),var(--green));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{color:var(--muted);font-size:.82rem}
+.tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.7rem;
+  background:rgba(139,92,246,.18);color:var(--purple2);border:1px solid var(--border)}
+.section-title{font-size:1.3rem;margin:28px 0 14px;display:flex;align-items:center;gap:10px}
+.section-title::before{content:"";width:5px;height:22px;border-radius:4px;
+  background:linear-gradient(var(--purple),var(--green))}
+.search-bar{display:flex;gap:8px;max-width:560px;margin:0 auto 26px}
+.search-bar input{flex:1;padding:12px 16px;border-radius:12px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);font-family:inherit;font-size:.92rem;outline:none}
+.search-bar input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.lesson-item{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;
+  background:var(--card);border:1px solid var(--border);margin-bottom:10px;cursor:pointer;transition:.2s}
+.lesson-item:hover{transform:translateX(-4px);border-color:var(--purple)}
+.lesson-num{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;font-weight:700;font-size:.85rem}
+.lesson-item.done .lesson-num{background:linear-gradient(135deg,#059669,var(--green))}
+.lesson-item h4{font-size:.95rem}
+.lesson-item small{color:var(--muted);font-size:.75rem}
+.check{color:var(--green);font-size:1.2rem}
+.lesson-detail{padding:28px}
+.lesson-detail h2{margin-bottom:6px;font-size:1.5rem}
+.lesson-section{margin:20px 0;padding:16px;border-radius:14px;
+  background:rgba(139,92,246,.06);border:1px solid var(--border)}
+.lesson-section h3{font-size:1rem;margin-bottom:8px;color:var(--purple2)}
+.lesson-section p,.lesson-section li{color:var(--muted);font-size:.88rem}
+.lesson-section ul{padding-right:20px}
+pre.code{background:#0a0e1f;color:#e8eaf6;padding:16px;border-radius:12px;overflow-x:auto;
+  font-family:var(--code-font);font-size:.85rem;line-height:1.8;direction:ltr;text-align:left;
+  border:1px solid rgba(139,92,246,.3)}
+.output-box{background:#05060f;color:var(--green);padding:12px 16px;border-radius:10px;
+  font-family:monospace;font-size:.82rem;direction:ltr;text-align:left;white-space:pre-wrap;
+  border:1px solid rgba(34,211,238,.3);min-height:40px}
+.quiz{background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.3);
+  border-radius:14px;padding:18px;margin-top:18px}
+.quiz-option{display:block;width:100%;text-align:right;padding:11px 16px;margin:7px 0;
+  border-radius:10px;background:var(--card);border:1px solid var(--border);color:var(--text);
+  font-size:.88rem;transition:.2s}
+.quiz-option:hover{border-color:var(--purple)}
+.quiz-option.correct{background:rgba(34,197,94,.25);border-color:var(--green)}
+.quiz-option.wrong{background:rgba(239,68,68,.25);border-color:#ef4444}
+.example-card{padding:16px;border-radius:14px;background:var(--card);
+  border:1px solid var(--border);margin:14px 0}
+.example-card h4{color:var(--purple2);font-size:.95rem;margin-bottom:10px}
+.example-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.example-output{background:#05060f;color:var(--green);padding:10px 14px;border-radius:8px;
+  font-family:monospace;font-size:.8rem;direction:ltr;text-align:left;margin-top:8px;
+  white-space:pre-wrap;border:1px solid rgba(34,211,238,.3)}
+.device-guide{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+@media(min-width:800px){.device-guide{grid-template-columns:1fr 1fr}}
+.guide-box{padding:16px;border-radius:14px;border:1px solid var(--border);background:var(--card)}
+.guide-box.active{background:linear-gradient(135deg,rgba(139,92,246,.15),rgba(59,130,246,.1));
+  border-color:var(--purple);box-shadow:0 0 20px rgba(139,92,246,.3)}
+.guide-box h4{margin-bottom:10px;font-size:.95rem;display:flex;align-items:center;gap:6px}
+.guide-box ol{padding-right:20px;color:var(--muted);font-size:.84rem}
+.guide-box ol li{margin-bottom:6px}
+.guide-box code{background:rgba(139,92,246,.15);padding:2px 7px;border-radius:5px;
+  font-family:monospace;font-size:.8rem;direction:ltr;display:inline-block}
+.editor-wrap{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){.editor-wrap{grid-template-columns:1.4fr 1fr}}
+.editor{width:100%;min-height:280px;background:#05060f;color:#e8eaf6;
+  border:1px solid var(--border);border-radius:12px;padding:16px;
+  font-family:var(--code-font);font-size:.9rem;line-height:1.7;
+  direction:ltr;text-align:left;resize:vertical;outline:none}
+.editor:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.editor-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.device-toggle{display:inline-flex;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.device-toggle button{background:var(--card);border:none;color:var(--muted);
+  padding:8px 14px;font-size:.82rem;transition:.2s}
+.device-toggle button.active{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff}
+.device-hint{font-size:.82rem;padding:10px 14px;border-radius:10px;margin-bottom:10px;
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);color:var(--muted)}
+.device-hint b{color:var(--purple2)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.field input{width:100%;padding:11px 14px;border-radius:11px;border:1px solid var(--border);
+  background:var(--bg2);color:var(--text);font-family:inherit;outline:none}
+.field input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,92,246,.2)}
+.progress-bar{height:10px;border-radius:6px;background:rgba(139,92,246,.15);overflow:hidden;margin:8px 0}
+.progress-bar > i{display:block;height:100%;
+  background:linear-gradient(90deg,var(--purple),var(--green));transition:width .5s}
+.badge{display:inline-flex;flex-direction:column;align-items:center;gap:4px;
+  padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--border);
+  font-size:.75rem;min-width:88px}
+.badge.locked{opacity:.35;filter:grayscale(1)}
+.badge .icon{font-size:1.6rem}
+.path-node{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;
+  background:var(--card);border:1px solid var(--border);margin-bottom:8px;cursor:pointer;transition:.2s}
+.path-node:hover{transform:translateX(-4px);border-color:var(--purple)}
+.path-node.done .node-num{background:linear-gradient(135deg,#059669,var(--green))}
+.path-node.locked{opacity:.55;cursor:not-allowed}
+.path-node.locked:hover{transform:none}
+.node-num{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;
+  font-weight:800;font-size:.85rem;background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff}
+.path-node.locked .node-num{background:#444;color:#888}
+.path-node h4{font-size:.92rem}
+.path-node small{color:var(--muted);font-size:.75rem}
+.node-status{margin-right:auto;font-size:.8rem;color:var(--muted)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);
+  display:none;place-items:center;z-index:200;padding:20px}
+.modal-overlay.open{display:grid}
+.modal{max-width:600px;width:100%;max-height:86vh;overflow:auto;padding:26px}
+.admin-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.admin-tabs button{padding:8px 15px;border-radius:10px;border:1px solid var(--border);
+  background:var(--card);color:var(--muted);font-size:.84rem}
+.admin-tabs button.active{color:var(--text);border-color:var(--purple);background:rgba(139,92,246,.15)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--border)}
+th{color:var(--purple2);font-weight:600}
+footer{text-align:center;padding:26px;border-top:1px solid var(--border);
+  color:var(--muted);font-size:.82rem;margin-top:40px}
+footer .logo{justify-content:center;margin-bottom:8px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(140px);
+  padding:12px 24px;border-radius:12px;font-size:.88rem;font-weight:600;z-index:300;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:8px;color:#fff;max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.success{background:linear-gradient(135deg,#059669,var(--success))}
+.toast.error{background:linear-gradient(135deg,#dc2626,var(--danger))}
+.toast.warning{background:linear-gradient(135deg,#d97706,var(--warning));color:#1a1a2e}
+.toast.info{background:linear-gradient(135deg,var(--purple),var(--blue))}
+@media(max-width:640px){
+  .hero h1{font-size:1.5rem}.hero{padding:34px 18px}
+  .nav-links{order:3;width:100%;justify-content:center}
+  .xp-pill,.streak-pill{display:none}
+}
+</style>
+</head>
+<body>
+
+<template id="ppLogoTemplate">
+  <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+    <g transform="skewX(-14) translate(28 12)">
+      <path fill="#1a73e8" d="M20 20 H95 a30 30 0 0 1 30 30 v10 a30 30 0 0 1 -30 30 H62 v46 H20 Z M62 52 v28 H90 a8 8 0 0 0 8 -8 v-12 a8 8 0 0 0 -8 -8 Z"/>
+    </g>
+    <g transform="skewX(-14) translate(78 92)">
+      <path fill="#fbbc04" d="M20 20 H95 a30 30 0 0 1 30 30 v10 a30 30 0 0 1 -30 30 H62 v46 H20 Z M62 52 v28 H90 a8 8 0 0 0 8 -8 v-12 a8 8 0 0 0 -8 -8 Z"/>
+    </g>
+  </svg>
+</template>
+
+<header>
+  <div class="nav">
+    <div class="logo" onclick="go('home')">
+      <span class="pp-logo header-size" data-logo></span>
+      <div>PythonPro<small>از اولین خط کد تا حرفه‌ای شدن!</small></div>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <button data-page="home" class="active">خانه</button>
+      <button data-page="learn">آموزش پایتون</button>
+      <button data-page="path">مسیر یادگیری</button>
+      <button data-page="editor">محیط کد</button>
+      <button data-page="cyber">Cyber Lab</button>
+      <button data-page="projects">پروژه‌ها</button>
+      <button data-page="contact">ارتباط</button>
+      <button data-page="admin" id="adminNav" style="display:none">مدیریت</button>
+    </div>
+    <span class="xp-pill" id="xpPill" style="display:none"><span class="lvl" id="lvlPill">Lv.1</span><span id="xpText">0 XP</span></span>
+    <span class="streak-pill" id="streakPill" style="display:none">🔥 <span id="streakText">0</span></span>
+    <button class="icon-btn" id="themeBtn">🌙</button>
+    <button class="icon-btn" id="userBtn">👤</button>
+  </div>
+</header>
+
+<main>
+  <section class="page active" id="page-home">
+    <div class="glass hero">
+      <span class="pp-logo hero-size" data-logo></span>
+      <h1>PythonPro 2.0</h1>
+      <p>مرجع جامع آموزش پایتون از صفر تا پیشرفته — با اجرای واقعی کد، بیش از ۸۰ مثال عملی، گیمفیکیشن و Cyber Lab.</p>
+      <div class="row">
+        <button class="btn primary" onclick="go('learn')">🚀 شروع یادگیری</button>
+        <button class="btn green" onclick="go('cyber')">🛡️ Cyber Lab</button>
+        <button class="btn" onclick="go('editor')">💻 محیط کد</button>
+      </div>
+    </div>
+    <div class="grid g4" id="statsGrid"></div>
+    <h2 class="section-title">🎯 درس بعدی پیشنهادی</h2>
+    <div id="nextLessonBox"></div>
+    <h2 class="section-title">📚 آخرین آموزش‌ها</h2>
+    <div class="grid g3" id="latestLessons"></div>
+  </section>
+
+  <section class="page" id="page-learn">
+    <h2 class="section-title">📘 آموزش جامع Python</h2>
+    <div class="search-bar">
+      <input id="learnSearch" placeholder="جست‌وجو در درس‌ها...">
+      <button class="btn" onclick="renderLessons(document.getElementById('learnSearch').value)">فیلتر</button>
+    </div>
+    <div id="lessonsList"></div>
+  </section>
+
+  <section class="page" id="page-path">
+    <h2 class="section-title">🗺️ مسیر یادگیری شما</h2>
+    <p style="color:var(--muted);margin-bottom:16px">هر درس را با قبولی در آزمون تکمیل کنید تا درس بعدی باز شود.</p>
+    <div id="pathList"></div>
+  </section>
+
+  <section class="page" id="page-lesson">
+    <button class="btn small" onclick="go('learn')">→ بازگشت</button>
+    <div class="glass lesson-detail" id="lessonDetail" style="margin-top:14px"></div>
+  </section>
+
+  <section class="page" id="page-editor">
+    <h2 class="section-title">💻 محیط اجرای کد Python</h2>
+    <div class="glass" style="padding:20px">
+      <div class="editor-toolbar">
+        <button class="btn primary" onclick="runCodeReal()">▶ اجرا (Piston API)</button>
+        <button class="btn" onclick="runCodeLocal()">⚡ اجرا (محلی)</button>
+        <button class="btn" onclick="clearCode()">🗑 پاک</button>
+        <button class="btn" onclick="copyCode()">📋 کپی</button>
+        <select id="sampleSelect" class="btn" style="background:var(--bg2);color:var(--text)">
+          <option value="">— نمونه کد —</option>
+        </select>
+        <div class="device-toggle" id="deviceToggle">
+          <button data-dev="mobile" onclick="setDevice('mobile')">📱 موبایل</button>
+          <button data-dev="desktop" class="active" onclick="setDevice('desktop')">💻 کامپیوتر</button>
+        </div>
+      </div>
+      <div class="device-hint" id="deviceHint"></div>
+      <div class="editor-wrap">
+        <div>
+          <textarea class="editor" id="codeEditor" spellcheck="false">print("سلام دنیا!")
+for i in range(5):
+    print("عدد:", i)</textarea>
+        </div>
+        <div>
+          <div style="font-size:.82rem;color:var(--muted);margin-bottom:6px">خروجی:</div>
+          <div class="output-box" id="codeOutput">// خروجی اینجا نمایش داده می‌شود</div>
+        </div>
+      </div>
+      <p style="color:var(--muted);font-size:.78rem;margin-top:12px">
+        ⚠️ «اجرا (Piston API)» کد را در سرور ایزوله‌ی Docker اجرا می‌کند. «اجرا (محلی)» مفسر سبک جاوااسکریپتی برای کدهای ساده است.
+      </p>
+    </div>
+  </section>
+
+  <section class="page" id="page-cyber">
+    <div class="glass hero" style="padding:34px">
+      <h1 style="font-size:1.7rem">🛡️ Cyber Lab</h1>
+      <p>آزمایشگاه امنیت سایبری اخلاقی — مفاهیم، مثال‌های کدنویسی و تمرین‌های امن.</p>
+    </div>
+    <div class="grid g3" id="cyberList" style="margin-top:20px"></div>
+  </section>
+
+  <section class="page" id="page-cyberDetail">
+    <button class="btn small" onclick="go('cyber')">→ بازگشت</button>
+    <div class="glass lesson-detail" id="cyberDetail" style="margin-top:14px"></div>
+  </section>
+
+  <section class="page" id="page-projects">
+    <h2 class="section-title">🧩 پروژه‌های آموزشی</h2>
+    <div class="grid g2" id="projectsList"></div>
+  </section>
+
+  <section class="page" id="page-contact">
+    <h2 class="section-title">📬 ارتباط با سازنده</h2>
+    <div class="grid g2">
+      <div class="glass" style="padding:24px">
+        <h3>محمد طاها فرزانه</h3>
+        <p style="color:var(--muted);font-size:.88rem;margin-top:8px">سازنده PythonPro — پیشنهاد، گزارش مشکل یا درخواست آموزش جدید.</p>
+      </div>
+      <div class="glass" style="padding:24px">
+        <div class="field"><label>نام</label><input id="cName"></div>
+        <div class="field"><label>ایمیل</label><input id="cEmail"></div>
+        <div class="field"><label>پیام</label><input id="cMsg"></div>
+        <button class="btn primary" onclick="sendMessage()">ارسال</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-profile">
+    <h2 class="section-title">👤 پروفایل</h2>
+    <div id="profileContent"></div>
+  </section>
+
+  <section class="page" id="page-admin">
+    <h2 class="section-title">⚙️ پنل مدیریت</h2>
+    <div id="adminContent"></div>
+  </section>
+</main>
+
+<div class="modal-overlay" id="modalOverlay"><div class="glass modal" id="modalContent"></div></div>
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="logo" onclick="go('home')">
+    <span class="pp-logo footer-size" data-logo></span>
+    <span style="font-weight:800">PythonPro</span>
+  </div>
+  ساخته شده توسط محمد طاها فرزانه
+</footer>
+
+<script>
+/* ============================================================
+   PythonPro 2.0 — Core Logic + Full Data
+   ============================================================ */
+function injectLogos(){
+  const tpl = document.getElementById('ppLogoTemplate');
+  document.querySelectorAll('[data-logo]').forEach(el=> el.innerHTML = tpl.innerHTML);
+}
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d }catch{ return d } },
+  set(k, v){ localStorage.setItem(k, JSON.stringify(v)) }
+};
+function toast(msg, type='info'){
+  const t = $('toast');
+  t.className = 'toast ' + type;
+  const icons = {success:'✅', error:'❌', warning:'⚠️', info:'ℹ️'};
+  t.innerHTML = `<span>${icons[type]||''}</span><span>${msg}</span>`;
+  t.classList.add('show');
+  clearTimeout(t._tm); t._tm = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el = $('page-'+page); if(el) el.classList.add('active');
+  document.querySelectorAll('#navLinks button').forEach(b=>b.classList.toggle('active', b.dataset.page===page));
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(page==='profile') renderProfile();
+  if(page==='admin') renderAdmin();
+  if(page==='path') renderPath();
+}
+document.querySelectorAll('#navLinks button').forEach(b=> b.onclick = ()=>go(b.dataset.page));
+
+const savedTheme = store.get('pp_theme','dark');
+document.documentElement.setAttribute('data-theme', savedTheme);
+$('themeBtn').textContent = savedTheme==='dark'?'🌙':'☀️';
+$('themeBtn').onclick = ()=>{
+  const cur = document.documentElement.getAttribute('data-theme');
+  const nxt = cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme', nxt);
+  store.set('pp_theme', nxt);
+  $('themeBtn').textContent = nxt==='dark'?'🌙':'☀️';
+  toast(nxt==='dark'?'حالت تاریک فعال شد':'حالت روشن فعال شد', 'info');
+};
+
+let currentDevice = store.get('pp_device', null);
+if(!currentDevice){
+  currentDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ? 'mobile' : 'desktop';
+}
+function setDevice(dev){
+  currentDevice = dev;
+  store.set('pp_device', dev);
+  updateDeviceUI();
+  toast(dev==='mobile'?'📱 حالت موبایل فعال شد':'💻 حالت کامپیوتر فعال شد', 'info');
+}
+function updateDeviceUI(){
+  document.querySelectorAll('#deviceToggle button').forEach(b=> b.classList.toggle('active', b.dataset.dev === currentDevice));
+  const hint = $('deviceHint');
+  if(!hint) return;
+  if(currentDevice === 'mobile'){
+    hint.innerHTML = `<b>📱 حالت موبایل:</b> فونت بزرگ‌تر، خطوط کوتاه‌تر (حداکثر ۷۹ کاراکتر)، نمونه‌کدهای ساده‌تر. برای اجرا روی گوشی از اپ <b>Pydroid 3</b> (اندروید) یا <b>Pythonista</b> (iOS) استفاده کنید. کتابخانه‌ی گرافیکی: <b>Kivy</b>.`;
+    const ed = $('codeEditor'); if(ed){ ed.style.fontSize='1.05rem'; ed.style.lineHeight='1.9'; }
+  } else {
+    hint.innerHTML = `<b>💻 حالت کامپیوتر:</b> فونت استاندارد، امکان خطوط بلند، کتابخانه‌های کامل. برای اجرا از <b>python.org</b> یا <b>VS Code</b> استفاده کنید. کتابخانه‌ی گرافیکی: <b>Tkinter / Pygame</b>.`;
+    const ed = $('codeEditor'); if(ed){ ed.style.fontSize='.9rem'; ed.style.lineHeight='1.7'; }
+  }
+}
+
+/* ============================================================
+   LESSON DATA — 29 درس با چند مثال کامل
+   ============================================================ */
+const LESSONS = [
+ {id:1, title:'آشنایی با پایتون و نصب آن', level:'مبتدی', desc:'پایتون چیست و چطور نصب کنیم.',
+  content:[
+   {h:'پایتون چیست؟', p:'پایتون یک زبان برنامه‌نویسی سطح بالا، مفسری و چندپارادایمی است که توسط گیدو ون روسوم در سال ۱۹۹۱ ساخته شد. سادگی نحو آن باعث شده محبوب‌ترین زبان برای شروع یادگیری باشد.'},
+   {h:'چرا پایتون؟', list:['نحو ساده و خوانا','کتابخانه‌های قدرتمند','کاربرد در هوش مصنوعی، وب، امنیت','جامعه بزرگ']},
+   {h:'نصب پایتون', p:'از python.org نسخه ۳.۱۲+ را دانلود کنید. در ویندوز گزینه Add Python to PATH را فعال کنید.'}
+  ],
+  examples:[
+   {title:'مثال ۱: بررسی نسخه پایتون', code:'import sys\nprint("نسخه پایتون:", sys.version)\nprint("سیستم عامل:", sys.platform)',
+    output:'نسخه پایتون: 3.12.x ...\nسیستم عامل: win32',
+    explanation:'خط ۱: import ماژول sys برای دسترسی به اطلاعات سیستم.\nخط ۲: چاپ نسخه پایتون.\nخط ۳: چاپ سیستم‌عامل.'},
+   {title:'مثال ۲: اولین print', code:'print("سلام دنیا!")\nprint("به PythonPro خوش آمدید")',
+    output:'سلام دنیا!\nبه PythonPro خوش آمدید',
+    explanation:'خط ۱: چاپ متن اول.\nخط ۲: چاپ متن دوم. print همیشه یک خط جدید اضافه می‌کند.'},
+   {title:'مثال ۳: محاسبه ساده', code:'print("2 + 3 =", 2 + 3)\nprint("10 * 5 =", 10 * 5)',
+    output:'2 + 3 = 5\n10 * 5 = 50',
+    explanation:'پایتون می‌تواند مستقیم داخل print محاسبه کند.\nمتن و عدد با کاما از هم جدا می‌شوند.'}
+  ],
+  mistakes:['فراموش کردن Add to PATH','نصب نسخه‌های قدیمی ۲.۷','اجرا نکردن python --version'],
+  tips:['آخرین نسخه پایدار را نصب کنید','از VS Code استفاده کنید'],
+  exercise:'برنامه‌ای بنویسید که نام، سن و شهر شما را در سه خط چاپ کند.',
+  quiz:{q:'پایتون توسط چه کسی ساخته شد؟', opts:['جیمز گاسلینگ','گیدو ون روسوم','بیل گیتس','لینوس توروالدز'], ans:1},
+  guide:{
+    mobile:'۱. اپ Pydroid 3 را از Play Store نصب کنید.\n۲. باز کنید و کد را در ویرایشگر بنویسید.\n۳. دکمه ▶ را بزنید.\n۴. برای اجرای فایل‌های حرفه‌ای‌تر از QPython استفاده کنید.',
+    desktop:'۱. از python.org نسخه ۳.۱۲+ را دانلود کنید.\n۲. گزینه Add Python to PATH را فعال کنید.\n۳. در ترمینال: python --version\n۴. در VS Code افزونه Python را نصب کنید.'
+  }
+ },
+ {id:2, title:'اولین برنامه', level:'مبتدی', desc:'نوشتن اولین برنامه و print.',
+  content:[
+   {h:'برنامه اول', p:'هر برنامه‌نویسی با Hello World شروع می‌شود.'},
+   {h:'کامنت‌ها', p:'با # شروع می‌شوند و مفسر نادیده می‌گیرد.'}
+  ],
+  examples:[
+   {title:'مثال ۱: Hello World', code:'# اولین برنامه من\nprint("Hello World")',
+    output:'Hello World',
+    explanation:'خط ۱: کامنت — اجرا نمی‌شود.\nخط ۲: print متن را در خروجی چاپ می‌کند.'},
+   {title:'مثال ۲: چند print', code:'print("خط اول")\nprint("خط دوم")\nprint("خط سوم")',
+    output:'خط اول\nخط دوم\nخط سوم',
+    explanation:'هر print یک خط جدید تولید می‌کند.\nمی‌توانید هر تعداد که خواستید print بنویسید.'},
+   {title:'مثال ۳: محاسبه در print', code:'print(2 + 3)\nprint(10 - 4)\nprint(6 * 7)',
+    output:'5\n6\n42',
+    explanation:'پایتون می‌تواند مستقیم داخل print محاسبه انجام دهد.\nنتیجه محاسبه به‌صورت خودکار چاپ می‌شود.'}
+  ],
+  mistakes:['فراموش کردن پرانتز','فراموش کردن علامت نقل‌قول','استفاده از Print با P بزرگ'],
+  tips:['پایتون به حروف بزرگ/کوچک حساس است','از دابل یا سینگل کوتیشن می‌توان استفاده کرد'],
+  exercise:'سه خط print بنویسید که نام، سن و شغل شما را چاپ کند.',
+  quiz:{q:'خروجی print(3*4) چیست؟', opts:['7','34','12','خطا'], ans:2},
+  guide:{
+    mobile:'در Pydroid 3 کد را تایپ کنید و ▶ را بزنید.',
+    desktop:'در فایل hello.py ذخیره و python hello.py اجرا کنید.'
+  }
+ },
+ {id:3, title:'متغیرها', level:'مبتدی', desc:'تعریف متغیر و نام‌گذاری.',
+  content:[
+   {h:'متغیر چیست؟', p:'متغیر ظرفی برای نگهداری داده است. با = مقداردهی می‌شود.'},
+   {h:'قوانین نام‌گذاری', list:['شروع با حرف یا _','فقط حروف، اعداد و _','حساس به حروف بزرگ/کوچک','نمی‌توان از کلمات رزروشده استفاده کرد']}
+  ],
+  examples:[
+   {title:'مثال ۱: تعریف متغیر', code:'name = "علی"\nage = 20\nPI = 3.14\nprint(name, age, PI)',
+    output:'علی 20 3.14',
+    explanation:'خط ۱: متغیر name با مقدار متنی.\nخط ۲: متغیر age با عدد صحیح.\nخط ۳: متغیر PI با عدد اعشاری.\nخط ۴: چاپ هر سه مقدار.'},
+   {title:'مثال ۲: تغییر مقدار متغیر', code:'x = 10\nprint("قبل:", x)\nx = 20\nprint("بعد:", x)\nx = x + 5\nprint("افزایش:", x)',
+    output:'قبل: 10\nبعد: 20\nافزایش: 25',
+    explanation:'خط ۱: مقدار اولیه.\nخط ۳: جایگزینی مقدار.\nخط ۵: خواندن مقدار قبلی و افزودن ۵.'},
+   {title:'مثال ۳: مقداردهی چندگانه', code:'a, b, c = 1, 2, 3\nprint(a, b, c)\nx = y = z = 0\nprint(x, y, z)',
+    output:'1 2 3\n0 0 0',
+    explanation:'خط ۱: سه متغیر همزمان مقداردهی می‌شوند.\nخط ۳: چند متغیر مقدار یکسان می‌گیرند.'},
+   {title:'مثال ۴: نام‌گذاری درست و غلط', code:'my_name = "علی"\n_age = 25\nname1 = "حسن"\nprint(my_name, _age, name1)',
+    output:'علی 25 حسن',
+    explanation:'نام‌های معتبر: my_name، _age، name1.\nنام‌های نامعتبر: 2name، my-name، class.'}
+  ],
+  mistakes:['نام نامعتبر مثل 2name','استفاده از کلمات کلیدی','فراموش کردن مقداردهی قبل از استفاده'],
+  tips:['نام‌های گویا انتخاب کنید','PEP8: snake_case'],
+  exercise:'دو متغیر a و b بسازید، مقادیرشان را جابه‌جا کنید و چاپ کنید.',
+  quiz:{q:'کدام نام متغیر نامعتبر است؟', opts:['my_var','2name','_value','name1'], ans:1},
+  guide:{
+    mobile:'در Pydroid 3 کد را وارد و اجرا کنید.',
+    desktop:'در VS Code با پسوند .py ذخیره کنید.'
+  }
+ },
+ {id:4, title:'انواع داده‌ها', level:'مبتدی', desc:'int، float، str، bool و تبدیل نوع.',
+  content:[
+   {h:'انواع اصلی', list:['int: عدد صحیح','float: عدد اعشاری','str: رشته','bool: True/False','NoneType: None']},
+   {h:'تبدیل نوع', p:'با int()، float()، str() می‌توان نوع داده را تبدیل کرد.'}
+  ],
+  examples:[
+   {title:'مثال ۱: انواع داده', code:'a = 10\nb = 3.5\nc = "متن"\nd = True\ne = None\nprint(type(a))\nprint(type(b))\nprint(type(c))\nprint(type(d))\nprint(type(e))',
+    output:"<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>\n<class 'NoneType'>",
+    explanation:'خطوط ۱-۵: تعریف متغیر از انواع مختلف.\nخطوط ۶-۱۰: تابع type نوع متغیر را برمی‌گرداند.'},
+   {title:'مثال ۲: تبدیل نوع', code:'num_str = "42"\nnum_int = int(num_str)\nprint(num_int + 1)\n\nfloat_str = "3.14"\nprint(float(float_str))\n\nprint(str(100) + "!")',
+    output:'43\n3.14\n100!',
+    explanation:'خط ۲: رشته "42" به عدد صحیح تبدیل می‌شود.\nخط ۶: تبدیل به اعشاری.\nخط ۸: عدد به رشته تبدیل و الحاق می‌شود.'},
+   {title:'مثال ۳: خطای تبدیل', code:'try:\n    x = int("abc")\nexcept ValueError as e:\n    print("خطا:", e)',
+    output:'خطا: invalid literal for int() with base 10: \'abc\'',
+    explanation:'تبدیل رشته غیرعددی به int خطا می‌دهد.\ntry/except خطا را می‌گیرد و برنامه متوقف نمی‌شود.'}
+  ],
+  mistakes:['تبدیل رشته نامعتبر به عدد','جمع رشته با عدد بدون تبدیل','فراموش کردن True با حرف بزرگ'],
+  tips:['همیشه نوع داده را بررسی کنید','از isinstance() استفاده کنید'],
+  exercise:'عدد بگیرید و به float و str تبدیل کنید و هر سه را چاپ کنید.',
+  quiz:{q:'نوع True چیست؟', opts:['int','bool','str','float'], ans:1},
+  guide:{
+    mobile:'در Pydroid کد را وارد و اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:5, title:'دستورات ورودی و خروجی', level:'مبتدی', desc:'input() و print() و قالب‌بندی خروجی.',
+  content:[
+   {h:'ورودی', p:'input() یک رشته از کاربر می‌گیرد.'},
+   {h:'خروجی با فرمت', p:'با f-string می‌توان متغیرها را داخل متن قرار داد.'}
+  ],
+  examples:[
+   {title:'مثال ۱: input ساده', code:'name = input("نامت را وارد کن: ")\nprint("سلام", name)',
+    output:'نامت را وارد کن: علی\nسلام علی',
+    explanation:'خط ۱: ورودی به‌صورت رشته ذخیره می‌شود.\nخط ۲: چاپ خوشامدگویی.'},
+   {title:'مثال ۲: input عددی', code:'age = int(input("سنت را وارد کن: "))\nprint(f"سال بعد {age+1} ساله می‌شوی")',
+    output:'سنت را وارد کن: 20\nسال بعد 21 ساله می‌شوی',
+    explanation:'خط ۱: ورودی رشته‌ای را به عدد صحیح تبدیل می‌کند.\nخط ۲: f-string با محاسبه age+1.'},
+   {title:'مثال ۳: جمع دو عدد', code:'a = int(input("عدد اول: "))\nb = int(input("عدد دوم: "))\nprint(f"{a} + {b} = {a+b}")',
+    output:'عدد اول: 5\nعدد دوم: 3\n5 + 3 = 8',
+    explanation:'دو عدد گرفته، جمع می‌شود و در قالب f-string چاپ می‌شود.'},
+   {title:'مثال ۴: print با sep و end', code:'print("الف", "ب", "ج", sep="-")\nprint("خط اول", end="")\nprint(" و خط دوم")',
+    output:'الف-ب-ج\nخط اول و خط دوم',
+    explanation:'sep جداکننده را عوض می‌کند.\nend تعیین می‌کند بعد از print چه چیزی چاپ شود (پیش‌فرض \\n).'}
+  ],
+  mistakes:['فراموش کردن int() برای input عددی','استفاده از input در حلقه بی‌پایان','فراموش کردن } در f-string'],
+  tips:['input همیشه رشته برمی‌گرداند','از f-string استفاده کنید'],
+  exercise:'برنامه‌ای بنویسید که دو عدد بگیرد و مجموع و ضرب آن‌ها را چاپ کند.',
+  quiz:{q:'نوع خروجی input() چیست؟', opts:['int','float','str','bool'], ans:2},
+  guide:{
+    mobile:'در Pydroid 3 اجرا کنید — کیبورد لمسی برای input ظاهر می‌شود.',
+    desktop:'در VS Code ترمینال داخلی اجرا کنید.'
+  }
+ },
+ {id:6, title:'عملگرهای ریاضی و منطقی', level:'مبتدی', desc:'+ - * / // % ** و and or not.',
+  content:[
+   {h:'عملگرهای ریاضی', list:['+: جمع','-: تفریق','*: ضرب','/: تقسیم اعشاری','//: تقسیم صحیح','%: باقیمانده','**: توان']},
+   {h:'عملگرهای منطقی', list:['and: و','or: یا','not: نقیض']}
+  ],
+  examples:[
+   {title:'مثال ۱: عملگرهای پایه', code:'a, b = 10, 3\nprint("جمع:", a + b)\nprint("تفریق:", a - b)\nprint("ضرب:", a * b)\nprint("تقسیم:", a / b)',
+    output:'جمع: 13\nتفریق: 7\nضرب: 30\nتقسیم: 3.3333333333333335',
+    explanation:'خط ۱: مقداردهی همزمان دو متغیر.\nخطوط ۲-۵: عملگرهای پایه ریاضی.'},
+   {title:'مثال ۲: // و % و **', code:'print("تقسیم صحیح:", 17 // 5)\nprint("باقیمانده:", 17 % 5)\nprint("توان:", 2 ** 10)',
+    output:'تقسیم صحیح: 3\nباقیمانده: 1\nتوان: 1024',
+    explanation:'// فقط قسمت صحیح تقسیم.\n% باقیمانده.\n** توان.'},
+   {title:'مثال ۳: عملگرهای منطقی', code:'x, y = True, False\nprint("and:", x and y)\nprint("or:", x or y)\nprint("not:", not x)',
+    output:'and: False\nor: True\nnot: False',
+    explanation:'and فقط وقتی True است که هر دو True باشند.\nor وقتی True است که حداقل یکی True باشد.'},
+   {title:'مثال ۴: بررسی زوج/فرد', code:'num = 7\nif num % 2 == 0:\n    print(num, "زوج است")\nelse:\n    print(num, "فرد است")',
+    output:'7 فرد است',
+    explanation:'% 2 باقیمانده تقسیم بر ۲ را می‌دهد.\nاگر صفر باشد، زوج است.'}
+  ],
+  mistakes:['اشتباه = با ==','نادیده گرفتن اولویت عملگرها','استفاده از % برای اعداد منفی بدون توجه'],
+  tips:['از پرانتز برای وضوح استفاده کنید','// برای اعداد صحیح مفید است'],
+  exercise:'با % بررسی کنید آیا عددی زوج است یا فرد.',
+  quiz:{q:'خروجی 17 % 5 چند است؟', opts:['3','2','3.4','5'], ans:1},
+  guide:{
+    mobile:'در Pydroid کد را اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:7, title:'شرط‌های if و else', level:'مبتدی', desc:'تصمیم‌گیری در برنامه با if، elif، else.',
+  content:[
+   {h:'ساختار شرط', p:'if شرط: بدنه — اگر شرط True باشد اجرا می‌شود.'},
+   {h:'تودرتویی', p:'می‌توان if را داخل if دیگر قرار داد. تورفتگی حیاتی است.'}
+  ],
+  examples:[
+   {title:'مثال ۱: if ساده', code:'age = 18\nif age >= 18:\n    print("بزرگسال هستی")',
+    output:'بزرگسال هستی',
+    explanation:'خط ۱: متغیر age.\nخط ۲: شرط بزرگسالی.\nخط ۳: بدنه if با تورفتگی ۴ فاصله.'},
+   {title:'مثال ۲: if/else', code:'age = 15\nif age >= 18:\n    print("بزرگسال")\nelse:\n    print("نوجوان")',
+    output:'نوجوان',
+    explanation:'اگر شرط True باشد بدنه if، در غیر این صورت else اجرا می‌شود.'},
+   {title:'مثال ۳: if/elif/else', code:'score = 85\nif score >= 90:\n    print("عالی")\nelif score >= 75:\n    print("خوب")\nelif score >= 50:\n    print("متوسط")\nelse:\n    print("ضعیف")',
+    output:'خوب',
+    explanation:'شرط‌ها از بالا به پایین بررسی می‌شوند.\nاولین شرط True اجرا و بقیه نادیده گرفته می‌شوند.'},
+   {title:'مثال ۴: شرط تودرتو', code:'age = 20\nhas_license = True\nif age >= 18:\n    if has_license:\n        print("می‌توانی رانندگی کنی")\n    else:\n        print("باید گواهینامه بگیری")\nelse:\n    print("هنوز کوچک هستی")',
+    output:'می‌توانی رانندگی کنی',
+    explanation:'if داخل if دیگر قرار گرفته.\nهر دو شرط باید True باشند.'},
+   {title:'مثال ۵: شرط سه‌گانه', code:'num = 5\nresult = "مثبت" if num > 0 else "غیرمثبت"\nprint(result)',
+    output:'مثبت',
+    explanation:'عبارت اگر-آنگاه-درغیر در یک خط.\nمعادل if/else کوتاه.'}
+  ],
+  mistakes:['فراموش کردن : بعد از شرط','تورفتگی نامنظم','= به جای =='],
+  tips:['از ۴ فاصله استفاده کنید','elif برای شرط‌های بیشتر'],
+  exercise:'برنامه‌ای بنویسید که سن کاربر را بگیرد و بگوید می‌تواند رأی بدهد یا نه.',
+  quiz:{q:'کدام کلمه برای شرط دوم به کار می‌رود؟', opts:['else if','elif','elseif','else'], ans:1},
+  guide:{
+    mobile:'در Pydroid 3 اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:8, title:'حلقه‌های for و while', level:'مبتدی', desc:'تکرار عملیات با for و while.',
+  content:[
+   {h:'حلقه for', p:'برای پیمایش روی دنباله‌ها (لیست، رشته، range) استفاده می‌شود.'},
+   {h:'حلقه while', p:'تا زمانی که شرط True باشد تکرار می‌کند.'},
+   {h:'break و continue', p:'break حلقه را می‌شکند، continue از بدنه می‌گذرد.'}
+  ],
+  examples:[
+   {title:'مثال ۱: for با range', code:'for i in range(5):\n    print("عدد:", i)',
+    output:'عدد: 0\nعدد: 1\nعدد: 2\nعدد: 3\nعدد: 4',
+    explanation:'range(5) اعداد ۰ تا ۴ را می‌دهد.\nمتغیر i در هر تکرار مقدار جدید می‌گیرد.'},
+   {title:'مثال ۲: while ساده', code:'n = 3\nwhile n > 0:\n    print("شمارش:", n)\n    n -= 1\nprint("پایان")',
+    output:'شمارش: 3\nشمارش: 2\nشمارش: 1\nپایان',
+    explanation:'while تا وقتی n > 0 تکرار می‌کند.\nn -= 1 در هر تکرار.'},
+   {title:'مثال ۳: break و continue', code:'for i in range(10):\n    if i == 5:\n        break\n    if i % 2 == 0:\n        continue\n    print("فرد:", i)',
+    output:'فرد: 1\nفرد: 3',
+    explanation:'break در i == 5 حلقه را می‌شکند.\ncontinue اعداد زوج را رد می‌کند.'},
+   {title:'مثال ۴: پیمایش رشته', code:'for ch in "Python":\n    print(ch, end=" ")',
+    output:'P y t h o n ',
+    explanation:'for می‌تواند روی رشته هم پیمایش کند.\nهر بار یک کاراکتر.'},
+   {title:'مثال ۵: حلقه تودرتو', code:'for i in range(3):\n    for j in range(3):\n        print(f"({i},{j})", end=" ")\n    print()',
+    output:'(0,0) (0,1) (0,2) \n(1,0) (1,1) (1,2) \n(2,0) (2,1) (2,2)',
+    explanation:'حلقه داخلی برای هر تکرار حلقه بیرونی کامل اجرا می‌شود.'}
+  ],
+  mistakes:['فراموش کردن افزایش شمارنده در while','اشتباه در range(1, 10) که ۱۰ را شامل نمی‌شود','break در جای اشتباه'],
+  tips:['range(1,10) شامل ۱۰ نیست','همیشه شرط خروج while را بررسی کنید'],
+  exercise:'مجموع اعداد ۱ تا ۱۰۰ را با for حساب کنید.',
+  quiz:{q:'range(2,5) کدام اعداد را می‌دهد؟', opts:['2,3,4,5','2,3,4','3,4,5','2,5'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:9, title:'رشته‌ها و کار با متن', level:'مبتدی', desc:'عملیات مختلف روی رشته‌ها.',
+  content:[
+   {h:'رشته‌ها', p:'رشته‌ها تغییرناپذیرند. ایندکس و برش دارند.'},
+   {h:'متدهای مهم', list:['upper / lower','strip / replace','split / join','find / startswith / endswith']}
+  ],
+  examples:[
+   {title:'مثال ۱: ایندکس و برش', code:'s = "Python"\nprint(s[0])\nprint(s[-1])\nprint(s[0:3])\nprint(s[2:])',
+    output:'P\nn\nPyt\nthon',
+    explanation:'s[0] اولین کاراکتر.\ns[-1] آخرین کاراکتر.\ns[0:3] از ۰ تا ۲ (۳ شامل نمی‌شود).'},
+   {title:'مثال ۲: متدهای رشته', code:'s = "  Hello Python  "\nprint(s.strip())\nprint(s.strip().lower())\nprint(s.replace("Python", "World"))',
+    output:'Hello Python\nhello python\n  Hello World  ',
+    explanation:'strip حذف فاصله‌های ابتدا و انتها.\nlower کوچک کردن.\nreplace جایگزینی.'},
+   {title:'مثال ۳: split و join', code:'text = "a,b,c,d"\nparts = text.split(",")\nprint(parts)\nprint("-".join(parts))',
+    output:"['a', 'b', 'c', 'd']\na-b-c-d",
+    explanation:'split رشته را به لیست تبدیل می‌کند.\njoin لیست را با جداکننده به رشته تبدیل می‌کند.'},
+   {title:'مثال ۴: f-string', code:'name = "علی"\nage = 25\nprint(f"{name} {age} ساله است")\nprint(f"جمع: {10 + 20}")',
+    output:'علی 25 ساله است\nجمع: 30',
+    explanation:'f قبل از رشته امکان قرار دادن متغیر و عبارت داخل {} را می‌دهد.'},
+   {title:'مثال ۵: بررسی palindrome', code:'word = "level"\nif word == word[::-1]:\n    print("palindrome است")\nelse:\n    print("palindrome نیست")',
+    output:'palindrome است',
+    explanation:'s[::-1] رشته را برعکس می‌کند.\nمقایسه با اصل، palindrome بودن را بررسی می‌کند.'}
+  ],
+  mistakes:['فراموش کردن تغییرناپذیری رشته','ایندکس از صفر شروع می‌شود','برش شامل end نیست'],
+  tips:['f-string برای قالب‌بندی','رشته‌ها با + الحاق می‌شوند'],
+  exercise:'یک رشته بگیرید و بررسی کنید palindrome است یا نه.',
+  quiz:{q:'خروجی "abc"[1] چیست؟', opts:['a','b','c','خطا'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:10, title:'لیست‌ها', level:'مبتدی', desc:'ساختار داده ترتیبی و تغییرپذیر.',
+  content:[
+   {h:'لیست چیست؟', p:'مجموعه‌ای مرتب و تغییرپذیر با [].'},
+   {h:'عملیات مهم', list:['append / insert / remove / pop','sort / reverse','len / in / index']}
+  ],
+  examples:[
+   {title:'مثال ۱: ساخت و دسترسی', code:'nums = [3, 1, 4, 1, 5]\nprint(nums)\nprint("اول:", nums[0])\nprint("آخر:", nums[-1])\nprint("طول:", len(nums))',
+    output:'[3, 1, 4, 1, 5]\nاول: 3\nآخر: 5\nطول: 5',
+    explanation:'خط ۱: لیست.\nخطوط ۳-۴: دسترسی با ایندکس.\nخط ۵: طول.'},
+   {title:'مثال ۲: افزودن و حذف', code:'fruits = ["سیب", "موز"]\nfruits.append("پرتقال")\nprint(fruits)\nfruits.insert(1, "انگور")\nprint(fruits)\nfruits.remove("موز")\nprint(fruits)',
+    output:"['سیب', 'موز', 'پرتقال']\n['سیب', 'انگور', 'موز', 'پرتقال']\n['سیب', 'انگور', 'پرتقال']",
+    explanation:'append به انتها اضافه می‌کند.\ninsert در موقعیت مشخص.\nremove اولین مورد را حذف می‌کند.'},
+   {title:'مثال ۳: مرتب‌سازی', code:'nums = [3, 1, 4, 1, 5, 9, 2]\nnums.sort()\nprint("مرتب:", nums)\nnums.reverse()\nprint("برعکس:", nums)',
+    output:'مرتب: [1, 1, 2, 3, 4, 5, 9]\nبرعکس: [9, 5, 4, 3, 2, 1, 1]',
+    explanation:'sort لیست را درجا مرتب می‌کند.\nreverse ترتیب را برعکس می‌کند.'},
+   {title:'مثال ۴: برش لیست', code:'nums = [10, 20, 30, 40, 50]\nprint(nums[1:4])\nprint(nums[:3])\nprint(nums[2:])\nprint(nums[::-1])',
+    output:'[20, 30, 40]\n[10, 20, 30]\n[30, 40, 50]\n[50, 40, 30, 20, 10]',
+    explanation:'برش‌ها امکان دسترسی به زیرمجموعه را می‌دهند.\n[::-1] برعکس می‌کند.'},
+   {title:'مثال ۵: بررسی عضویت', code:'nums = [1, 2, 3, 4, 5]\nprint(3 in nums)\nprint(10 in nums)\nprint(nums.index(3))',
+    output:'True\nFalse\n2',
+    explanation:'in بررسی می‌کند آیا عضو لیست هست.\nindex موقعیت را برمی‌گرداند.'}
+  ],
+  mistakes:['اشتباه با تاپل','حذف از لیست خالی (ValueError)','index برای عضو ناموجود خطا می‌دهد'],
+  tips:['لیست انواع مختلف را نگه می‌دارد','از copy() برای کپی استفاده کنید'],
+  exercise:'لیستی از ۵ عدد بسازید، میانگین آن‌ها را حساب کنید.',
+  quiz:{q:'کدام متد به انتهای لیست اضافه می‌کند؟', opts:['insert','append','add','push'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:11, title:'تاپل‌ها', level:'مبتدی', desc:'ساختار تغییرناپذیر و موارد استفاده.',
+  content:[
+   {h:'تاپل', p:'تاپل با () ساخته می‌شود و تغییرناپذیر است.'},
+   {h:'Unpacking', p:'می‌توان مقادیر را در متغیرها باز کرد.'}
+  ],
+  examples:[
+   {title:'مثال ۱: تعریف تاپل', code:'point = (10, 20)\nprint(point)\nprint("x:", point[0])\nprint("y:", point[1])',
+    output:'(10, 20)\nx: 10\ny: 20',
+    explanation:'تاپل با پرانتز ساخته می‌شود.\nدسترسی با ایندکس.'},
+   {title:'مثال ۲: unpacking', code:'person = ("علی", 25, "تهران")\nname, age, city = person\nprint(name)\nprint(age)\nprint(city)',
+    output:'علی\n25\nتهران',
+    explanation:'مقادیر تاپل به سه متغیر باز می‌شوند.'},
+   {title:'مثال ۳: تاپل تک‌عضوی', code:'single = (42,)\nprint(single)\nprint(type(single))\nprint(len(single))',
+    output:'(42,)\n<class \'tuple\'>\n1',
+    explanation:'کاما بعد از ۴۲ ضروری است.\nبدون کاما، فقط یک عدد در پرانتز است.'},
+   {title:'مثال ۴: تلاش برای تغییر (خطا)', code:'point = (10, 20)\ntry:\n    point[0] = 99\nexcept TypeError as e:\n    print("خطا:", e)',
+    output:'خطا: \'tuple\' object does not support item assignment',
+    explanation:'تاپل تغییرناپذیر است.\nتلاش برای تغییر TypeError می‌دهد.'}
+  ],
+  mistakes:['فراموش کردن کاما در تاپل تک‌عضوی','تلاش برای تغییر مقدار تاپل'],
+  tips:['تاپل hashable است و می‌تواند کلید دیکشنری باشد','حافظه کمتری از لیست می‌گیرد'],
+  exercise:'تاپلی از سه رنگ بسازید و آن را در سه متغیر unpack کنید.',
+  quiz:{q:'کدام عمل روی تاپل ممکن است؟', opts:['append','تغییر عضو','len()','remove'], ans:2},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:12, title:'دیکشنری‌ها', level:'متوسط', desc:'ساختار کلید-مقدار و کاربردهای آن.',
+  content:[
+   {h:'دیکشنری', p:'مجموعه جفت‌های کلید-مقدار. کلیدها تغییرناپذیرند.'},
+   {h:'متدهای مهم', list:['keys / values / items','get / update / pop','in برای بررسی کلید']}
+  ],
+  examples:[
+   {title:'مثال ۱: تعریف و دسترسی', code:'person = {"name": "علی", "age": 25, "city": "تهران"}\nprint(person)\nprint(person["name"])\nprint(person.get("age"))',
+    output:"{'name': 'علی', 'age': 25, 'city': 'تهران'}\nعلی\n25",
+    explanation:'خط ۱: دیکشنری.\nخط ۳: دسترسی با کلید.\nخط ۴: get برای دسترسی امن.'},
+   {title:'مثال ۲: تغییر و افزودن', code:'person = {"name": "علی", "age": 25}\nperson["age"] = 26\nperson["job"] = "برنامه‌نویس"\nprint(person)',
+    output:"{'name': 'علی', 'age': 26, 'job': 'برنامه‌نویس'}",
+    explanation:'اگر کلید وجود داشته باشد، مقدارش عوض می‌شود.\nاگر نباشد، جفت جدید اضافه می‌شود.'},
+   {title:'مثال ۳: پیمایش', code:'person = {"name": "علی", "age": 25}\nfor k, v in person.items():\n    print(k, "=>", v)\nprint(person.keys())\nprint(person.values())',
+    output:'name => علی\nage => 25\ndict_keys([\'name\', \'age\'])\ndict_values([\'علی\', 25])',
+    explanation:'items() هر دو کلید و مقدار را می‌دهد.\nkeys() فقط کلیدها.\nvalues() فقط مقادیر.'},
+   {title:'مثال ۴: get امن', code:'person = {"name": "علی"}\nprint(person.get("age"))\nprint(person.get("age", 0))\ntry:\n    print(person["age"])\nexcept KeyError as e:\n    print("خطا:", e)',
+    output:'None\n0\nخطا: \'age\'',
+    explanation:'get اگر کلید نباشد None برمی‌گرداند.\nget با مقدار پیش‌فرض.\n[] برای کلید ناموجود KeyError می‌دهد.'}
+  ],
+  mistakes:['دسترسی به کلید ناموجود با [] (KeyError)','استفاده از لیست به عنوان کلید (غیرقابل hash)'],
+  tips:['برای دسترسی امن از get استفاده کنید','dict comprehension برای ساخت سریع'],
+  exercise:'دیکشنری از ۳ کتاب با کلید نام و مقدار نویسنده بسازید و چاپ کنید.',
+  quiz:{q:'کلید دیکشنری نمی‌تواند چه باشد؟', opts:['str','int','tuple','list'], ans:3},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:13, title:'مجموعه‌ها', level:'متوسط', desc:'مجموعه‌ی بدون تکرار و عملیات ریاضی.',
+  content:[
+   {h:'مجموعه (set)', p:'عناصر یکتا نگه می‌دارد و ترتیب ندارد.'},
+   {h:'عملیات', list:['union |','intersection &','difference -','add / remove']}
+  ],
+  examples:[
+   {title:'مثال ۱: ساخت مجموعه', code:'a = {1, 2, 3, 4}\nprint(a)\nprint(len(a))\nprint(3 in a)',
+    output:'{1, 2, 3, 4}\n4\nTrue',
+    explanation:'set با {} ساخته می‌شود.\nترتیب ندارد.\nعضویت با in.'},
+   {title:'مثال ۲: حذف تکراری‌ها', code:'nums = [1, 2, 2, 3, 3, 3, 4]\nunique = set(nums)\nprint(unique)\nprint(list(unique))',
+    output:'{1, 2, 3, 4}\n[1, 2, 3, 4]',
+    explanation:'set تکراری‌ها را حذف می‌کند.\nبرای برگشت به لیست از list() استفاده کنید.'},
+   {title:'مثال ۳: عملیات مجموعه', code:'a = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nprint("اجتماع:", a | b)\nprint("اشتراک:", a & b)\nprint("تفاضل:", a - b)\nprint("تفاضل متقارن:", a ^ b)',
+    output:'اجتماع: {1, 2, 3, 4, 5, 6}\nاشتراک: {3, 4}\nتفاضل: {1, 2}\nتفاضل متقارن: {1, 2, 5, 6}',
+    explanation:'| اجتماع (همه عناصر).\n& اشتراک (مشترک).\n- تفاضل (فقط در a).\n^ عناصر غیرمشترک.'},
+   {title:'مثال ۴: افزودن و حذف', code:'s = {1, 2, 3}\ns.add(4)\nprint(s)\ns.remove(2)\nprint(s)\ns.discard(99)\nprint(s)',
+    output:'{1, 2, 3, 4}\n{1, 3, 4}\n{1, 3, 4}',
+    explanation:'add اضافه می‌کند.\nremove حذف می‌کند (اگر نباشد KeyError).\ndiscard بدون خطا حذف می‌کند.'}
+  ],
+  mistakes:['set ترتیب ندارد','set خالی را با {} نسازید (این دیکشنری است)','استفاده از remove برای عنصر ناموجود'],
+  tips:['برای حذف تکراری‌ها از لیست بسیار مفید است','عملیات مجموعه در الگوریتم‌ها رایج است'],
+  exercise:'دو لیست بسازید و عناصر مشترک را با set پیدا کنید.',
+  quiz:{q:'{1,2,3} | {3,4} کدام است؟', opts:['{3}','{1,2,3,4}','{1,2,4}','{1,2}'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:14, title:'توابع', level:'متوسط', desc:'تعریف تابع، پارامترها، مقدار بازگشتی.',
+  content:[
+   {h:'تابع', p:'بلوک قابل استفاده مجدد کد با def.'},
+   {h:'پارامترها', p:'پارامتر پیش‌فرض، *args، **kwargs.'}
+  ],
+  examples:[
+   {title:'مثال ۱: تابع ساده', code:'def greet(name):\n    return f"سلام {name}!"\nprint(greet("علی"))\nprint(greet("مریم"))',
+    output:'سلام علی!\nسلام مریم!',
+    explanation:'خط ۱-۲: تعریف تابع با پارامتر.\nخط ۳-۴: فراخوانی.'},
+   {title:'مثال ۲: پارامتر پیش‌فرض', code:'def greet(name, greeting="سلام"):\n    return f"{greeting} {name}!"\nprint(greet("علی"))\nprint(greet("مریم", greeting="درود"))',
+    output:'سلام علی!\nدرود مریم!',
+    explanation:'greeting پیش‌فرض "سلام" دارد.\nمی‌توان با نام پارامتر مقدار جدید داد.'},
+   {title:'مثال ۳: *args', code:'def add_all(*nums):\n    return sum(nums)\nprint(add_all(1, 2, 3))\nprint(add_all(10, 20, 30, 40))',
+    output:'6\n100',
+    explanation:'*nums هر تعداد آرگومان را جمع می‌کند.\nبه‌صورت تاپل دریافت می‌شوند.'},
+   {title:'مثال ۴: **kwargs', code:'def info(**data):\n    for k, v in data.items():\n        print(f"{k}: {v}")\ninfo(name="علی", age=25, city="تهران")',
+    output:'name: علی\nage: 25\ncity: تهران',
+    explanation:'**data آرگومان‌های نام‌دار را به‌صورت دیکشنری می‌گیرد.'},
+   {title:'مثال ۵: بازگشت چند مقدار', code:'def min_max(nums):\n    return min(nums), max(nums)\nlo, hi = min_max([3, 1, 4, 1, 5])\nprint("کم:", lo, "زیاد:", hi)',
+    output:'کم: 1 زیاد: 5',
+    explanation:'پایتون می‌تواند چند مقدار برگرداند (به‌صورت تاپل).\nبا unpacking در دو متغیر ذخیره شد.'}
+  ],
+  mistakes:['فراموش کردن return','تورفتگی نامنظم','هم‌نامی نام پارامتر با متغیر بیرونی'],
+  tips:['نام توابع را فعل‌وار انتخاب کنید','از docstring استفاده کنید'],
+  exercise:'تابعی بنویسید که بزرگ‌ترین عدد از سه عدد را برگرداند.',
+  quiz:{q:'در پایتون تابع با چه کلمه‌ای تعریف می‌شود؟', opts:['function','fun','def','func'], ans:2},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:15, title:'توابع بازگشتی', level:'متوسط', desc:'تابعی که خودش را صدا می‌زند.',
+  content:[
+   {h:'بازگشت', p:'تابع بازگشتی باید شرط توقف داشته باشد.'}
+  ],
+  examples:[
+   {title:'مثال ۱: فاکتوریل', code:'def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n - 1)\nprint(factorial(5))',
+    output:'120',
+    explanation:'شرط توقف n <= 1 است.\nبقیه به صورت بازگشتی محاسبه می‌شود.'},
+   {title:'مثال ۲: فیبوناچی', code:'def fib(n):\n    if n <= 1:\n        return n\n    return fib(n-1) + fib(n-2)\nprint(fib(8))',
+    output:'21',
+    explanation:'fib(0)=0، fib(1)=1.\nبقیه جمع دو تای قبلی است.'},
+   {title:'مثال ۳: جمع اعداد', code:'def sum_n(n):\n    if n == 0:\n        return 0\n    return n + sum_n(n-1)\nprint(sum_n(10))',
+    output:'55',
+    explanation:'جمع ۱ تا ۱۰ به‌صورت بازگشتی.'},
+   {title:'مثال ۴: بدون شرط توقف (خطا)', code:'def bad(n):\n    return bad(n-1)\ntry:\n    bad(5)\nexcept RecursionError as e:\n    print("خطا: بازگشت بی‌پایان")',
+    output:'خطا: بازگشت بی‌پایان',
+    explanation:'بدون شرط توقف، تابع تا بی‌نهایت خودش را صدا می‌زند.\nپایتون در نهایت RecursionError می‌دهد.'}
+  ],
+  mistakes:['فراموش کردن شرط توقف','استفاده بی‌رویه از بازگشت در مسائل بزرگ'],
+  tips:['برای داده‌های بزرگ از حلقه استفاده کنید','memoization برای بهینه‌سازی'],
+  exercise:'تابع بازگشتی برای جمع اعداد ۱ تا n بنویسید.',
+  quiz:{q:'خروجی factorial(4) چند است؟', opts:['12','24','16','4'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:16, title:'مدیریت خطاها', level:'متوسط', desc:'try/except برای مدیریت استثناها.',
+  content:[
+   {h:'مدیریت خطا', p:'try/except/finally برای گرفتن خطاها.'},
+   {h:'انواع خطا', list:['ValueError','TypeError','ZeroDivisionError','FileNotFoundError','KeyError']}
+  ],
+  examples:[
+   {title:'مثال ۱: try/except', code:'try:\n    x = int("abc")\nexcept ValueError as e:\n    print("خطا:", e)',
+    output:'خطا: invalid literal for int() with base 10: \'abc\'',
+    explanation:'خط ۲ خطا می‌دهد.\nexcept آن را می‌گیرد.'},
+   {title:'مثال ۲: finally', code:'try:\n    print("تلاش")\n    1 / 0\nexcept ZeroDivisionError:\n    print("تقسیم بر صفر")\nfinally:\n    print("همیشه اجرا می‌شود")',
+    output:'تلاش\nتقسیم بر صفر\nهمیشه اجرا می‌شود',
+    explanation:'finally در هر حالت اجرا می‌شود.'},
+   {title:'مثال ۳: چند except', code:'def safe_div(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return "تقسیم بر صفر"\n    except TypeError:\n        return "نوع نامعتبر"\nprint(safe_div(10, 2))\nprint(safe_div(10, 0))\nprint(safe_div(10, "a"))',
+    output:'5.0\nتقسیم بر صفر\nنوع نامعتبر',
+    explanation:'هر نوع خطا except جداگانه دارد.\nاولین except که تطابق داشته باشد اجرا می‌شود.'},
+   {title:'مثال ۴: raise', code:'def set_age(age):\n    if age < 0:\n        raise ValueError("سن نمی‌تواند منفی باشد")\n    return age\ntry:\n    set_age(-5)\nexcept ValueError as e:\n    print("خطا:", e)',
+    output:'خطا: سن نمی‌تواند منفی باشد',
+    explanation:'raise برای پرتاب خطای سفارشی.'}
+  ],
+  mistakes:['گرفتن except کلی بدون نوع','فراموش کردن finally برای بستن فایل','بلعیدن خطا بدون ثبت'],
+  tips:['همیشه نوع خطا را مشخص کنید','از raise برای ایجاد خطا استفاده کنید'],
+  exercise:'برنامه‌ای بنویسید که ورودی عددی بگیرد و در صورت خطا پیغام مناسب بدهد.',
+  quiz:{q:'برای اجرای همیشگی کد از چه کلمه‌ای استفاده می‌شود؟', opts:['always','finally','final','end'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:17, title:'کار با فایل‌ها', level:'متوسط', desc:'خواندن و نوشتن فایل‌های متنی.',
+  content:[
+   {h:'باز کردن فایل', p:'با open() فایل را باز می‌کنیم. برای اطمینان از بسته شدن از with استفاده کنید.'},
+   {h:'حالت‌ها', list:['r: خواندن','w: نوشتن (بازنویسی)','a: افزودن','r+']}
+  ],
+  examples:[
+   {title:'مثال ۱: نوشتن فایل', code:'with open("sample.txt", "w", encoding="utf-8") as f:\n    f.write("سلام دنیا\\n")\n    f.write("خط دوم\\n")\nprint("نوشته شد")',
+    output:'نوشته شد',
+    explanation:'حالت w فایل را می‌سازد یا بازنویسی می‌کند.\nwith فایل را خودکار می‌بندد.'},
+   {title:'مثال ۲: خواندن فایل', code:'with open("sample.txt", "r", encoding="utf-8") as f:\n    content = f.read()\nprint(content)',
+    output:'سلام دنیا\nخط دوم',
+    explanation:'read() کل محتوا را می‌خواند.'},
+   {title:'مثال ۳: افزودن', code:'with open("sample.txt", "a", encoding="utf-8") as f:\n    f.write("خط سوم\\n")\nwith open("sample.txt", "r", encoding="utf-8") as f:\n    print(f.read())',
+    output:'سلام دنیا\nخط دوم\nخط سوم',
+    explanation:'حالت a به انتها اضافه می‌کند.'},
+   {title:'مثال ۴: پیمایش خطوط', code:'with open("sample.txt", "r", encoding="utf-8") as f:\n    for i, line in enumerate(f, 1):\n        print(f"خط {i}: {line.strip()}")',
+    output:'خط 1: سلام دنیا\nخط 2: خط دوم\nخط 3: خط سوم',
+    explanation:'فایل را می‌توان خط‌به‌خط پیمایش کرد.\nenumerate شماره خط را می‌دهد.'}
+  ],
+  mistakes:['فراموش کردن بستن فایل','نبودن encoding برای فارسی','باز کردن فایل ناموجود در حالت خواندن'],
+  tips:['همیشه از with استفاده کنید','encoding="utf-8" را فراموش نکنید'],
+  exercise:'برنامه‌ای بنویسید که متن کاربر را در فایل ذخیره و سپس بخواند.',
+  quiz:{q:'کدام حالت فایل را بازنویسی می‌کند؟', opts:['r','a','w','x'], ans:2},
+  guide:{
+    mobile:'در Pydroid: مسیر فایل‌ها معمولاً /storage/emulated/0/. از os.path.exists برای بررسی وجود فایل استفاده کنید.\n۲. کد را اجرا کنید.',
+    desktop:'در VS Code: فایل در همان پوشه‌ی پروژه ساخته می‌شود.\n۲. می‌توانید مسیر کامل بدهید.'
+  }
+ },
+ {id:18, title:'ماژول‌ها و کتابخانه‌ها', level:'متوسط', desc:'استفاده و ساخت ماژول.',
+  content:[
+   {h:'ماژول', p:'فایل .py می‌تواند به‌عنوان ماژول import شود.'},
+   {h:'کتابخانه‌های پرکاربرد', list:['math','random','datetime','os','json']}
+  ],
+  examples:[
+   {title:'مثال ۱: math', code:'import math\nprint("جذر:", math.sqrt(16))\nprint("پی:", math.pi)\nprint("سینوس:", math.sin(math.pi / 2))',
+    output:'جذر: 4.0\nپی: 3.141592653589793\nسینوس: 1.0',
+    explanation:'import math ماژول را وارد می‌کند.\nبا math.function به توابع دسترسی داریم.'},
+   {title:'مثال ۲: random', code:'import random\nprint("عدد ۱-۱۰۰:", random.randint(1, 100))\nprint("عدد ۰-۱:", random.random())\nitems = ["a", "b", "c"]\nprint("انتخاب:", random.choice(items))',
+    output:'عدد ۱-۱۰۰: 42\nعدد ۰-۱: 0.1234...\nانتخاب: b',
+    explanation:'randint عدد صحیح تصادفی.\nrandom.float.\nchoice یک عضو تصادفی.'},
+   {title:'مثال ۳: datetime', code:'import datetime\nnow = datetime.datetime.now()\nprint("اکنون:", now.strftime("%Y-%m-%d %H:%M"))\nprint("سال:", now.year)',
+    output:'اکنون: 2024-01-01 12:30\nسال: 2024',
+    explanation:'datetime فعلی را می‌دهد.\nstrftime قالب می‌دهد.'},
+   {title:'مثال ۴: os', code:'import os\nprint("پوشه فعلی:", os.getcwd())\nprint("سیستم:", os.name)\nprint("فایل‌ها:", os.listdir(".")[:3])',
+    output:'پوشه فعلی: /path/to/dir\nسیستم: posix\nفایل‌ها: [...]',
+    explanation:'os برای تعامل با سیستم‌عامل.\ngetcwd پوشه فعلی.\nlistdir فایل‌ها.'},
+   {title:'مثال ۵: from import', code:'from math import sqrt, pi\nprint(sqrt(25))\nprint(pi)',
+    output:'5.0\n3.141592653589793',
+    explanation:'می‌توان توابع خاص را مستقیم import کرد.'}
+  ],
+  mistakes:['نام‌گذاری فایل به نام ماژول معروف','فراموش کردن نصب کتابخانه‌های خارجی (pip)','اشتباه در مسیر import'],
+  tips:['نام ماژول‌ها را با حروف کوچک انتخاب کنید','از pip install برای نصب استفاده کنید'],
+  exercise:'ماژولی به نام tools.py بسازید که تابع جمع دارد و در فایل دیگری import کنید.',
+  quiz:{q:'کدام دستور یک ماژول را وارد می‌کند؟', opts:['include','require','import','using'], ans:2},
+  guide:{
+    mobile:'در Pydroid: از منوی ☰ → Pip برای نصب کتابخانه‌ها استفاده کنید.\n۲. کد را اجرا کنید.',
+    desktop:'در VS Code: pip install کتابخانه در ترمینال.\n۲. import کنید.'
+  }
+ },
+ {id:19, title:'برنامه‌نویسی شی‌گرا', level:'پیشرفته', desc:'مفاهیم پایه OOP.',
+  content:[
+   {h:'OOP چیست؟', p:'کد حول اشیاء و کلاس‌ها سازمان می‌یابد. چهار اصل: کپسول‌بندی، وراثت، چندریختی، انتزاع.'}
+  ],
+  examples:[
+   {title:'مثال ۱: کلاس ساده', code:'class Car:\n    def __init__(self, brand, speed):\n        self.brand = brand\n        self.speed = speed\n    def info(self):\n        return f"{self.brand} با سرعت {self.speed}"\nc = Car("BMW", 240)\nprint(c.info())',
+    output:'BMW با سرعت 240',
+    explanation:'__init__ سازنده است.\nself به نمونه اشاره می‌کند.\ninfo متد است.'},
+   {title:'مثال ۲: چند شیء', code:'class Car:\n    def __init__(self, brand):\n        self.brand = brand\nc1 = Car("BMW")\nc2 = Car("پراید")\nprint(c1.brand)\nprint(c2.brand)',
+    output:'BMW\nپراید',
+    explanation:'هر شیء نمونه‌ی مستقل با ویژگی‌های خودش است.'},
+   {title:'مثال ۳: متغیر کلاس', code:'class Car:\n    wheels = 4\n    def __init__(self, brand):\n        self.brand = brand\nprint(Car.wheels)\nc = Car("BMW")\nprint(c.wheels)',
+    output:'4\n4',
+    explanation:'wheels متغیر کلاس است (بین همه اشیاء مشترک).'}
+  ],
+  mistakes:['فراموش کردن self','تعریف متد بیرون از کلاس','نام‌گذاری متدها با حروف بزرگ'],
+  tips:['نام کلاس‌ها را با حرف بزرگ شروع کنید','از property برای کنترل دسترسی'],
+  exercise:'کلاسی به نام Book با عنوان و نویسنده بسازید و متد info() بنویسید.',
+  quiz:{q:'سازنده در پایتون چه نام دارد؟', opts:['constructor','__init__','init','new'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:20, title:'کلاس و شیء', level:'پیشرفته', desc:'کلاس به‌عنوان قالب و شیء به‌عنوان نمونه.',
+  content:[
+   {h:'کلاس و شیء', p:'کلاس نقشه ساخت است و هر شیء نمونه‌ی مستقل از آن کلاس است.'},
+   {h:'متدهای جادویی', list:['__str__: نمایش رشته‌ای','__repr__: نمایش توسعه‌دهنده','__len__: طول','__eq__: مقایسه']}
+  ],
+  examples:[
+   {title:'مثال ۱: __str__', code:'class Person:\n    def __init__(self, name):\n        self.name = name\n    def __str__(self):\n        return f"Person({self.name})"\np = Person("علی")\nprint(p)',
+    output:'Person(علی)',
+    explanation:'__str__ نمایش رشته‌ای سفارشی می‌دهد.'},
+   {title:'مثال ۲: __eq__', code:'class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n    def __eq__(self, other):\n        return self.x == other.x and self.y == other.y\np1 = Point(1, 2)\np2 = Point(1, 2)\nprint(p1 == p2)',
+    output:'True',
+    explanation:'__eq__ مقایسه برابری را سفارشی می‌کند.'},
+   {title:'مثال ۳: __len__', code:'class Bag:\n    def __init__(self, items):\n        self.items = items\n    def __len__(self):\n        return len(self.items)\nb = Bag([1, 2, 3])\nprint(len(b))',
+    output:'3',
+    explanation:'__len__ طول شیء را تعیین می‌کند.'}
+  ],
+  mistakes:['فراموش کردن self در متدها','تعریف __eq__ بدون __hash__'],
+  tips:['__str__ برای کاربر و __repr__ برای دیباگ','dataclasses برای کلاس‌های ساده'],
+  exercise:'کلاس Point با دو مختصات x و y بسازید و __str__ بنویسید.',
+  quiz:{q:'کدام متد برای نمایش رشته‌ای شیء به کاربر است؟', opts:['__repr__','__str__','__show__','__print__'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:21, title:'وراثت', level:'پیشرفته', desc:'ارث‌بری از کلاس والد و بازنویسی متدها.',
+  content:[
+   {h:'وراثت', p:'کلاس فرزند می‌تواند از کلاس والد ارث ببرد و متدها را بازنویسی کند.'},
+   {h:'super()', p:'با super() می‌توان سازنده یا متد والد را فراخوانی کرد.'}
+  ],
+  examples:[
+   {title:'مثال ۱: وراثت ساده', code:'class Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return f"{self.name} صدا می‌دهد"\nclass Dog(Animal):\n    def speak(self):\n        return f"{self.name} پارس می‌کند!"\nd = Dog("رکس")\nprint(d.speak())',
+    output:'رکس پارس می‌کند!',
+    explanation:'Dog از Animal ارث می‌برد.\nspeak بازنویسی شده.'},
+   {title:'مثال ۲: super()', code:'class Animal:\n    def __init__(self, name):\n        self.name = name\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name)\n        self.breed = breed\nd = Dog("رکس", "جرمن")\nprint(d.name, d.breed)',
+    output:'رکس جرمن',
+    explanation:'super().__init__ سازنده والد را صدا می‌زند.'},
+   {title:'مثال ۳: isinstance', code:'class Animal:\n    pass\nclass Dog(Animal):\n    pass\nd = Dog()\nprint(isinstance(d, Animal))\nprint(isinstance(d, Dog))',
+    output:'True\nTrue',
+    explanation:'isinstance بررسی می‌کند آیا شیء نمونه کلاس هست.'},
+   {title:'مثال ۴: چند سطح وراثت', code:'class A:\n    def show(self): return "A"\nclass B(A):\n    pass\nclass C(B):\n    pass\nc = C()\nprint(c.show())',
+    output:'A',
+    explanation:'C از B و B از A ارث می‌برد.'}
+  ],
+  mistakes:['فراموش کردن پارامتر در تعریف وراثت','عدم استفاده از super در سازنده'],
+  tips:['از وراثت برای رابطه is-a استفاده کنید','ترکیب (composition) گاهی بهتر است'],
+  exercise:'کلاس Vehicle و کلاس فرزند Car با بازنویسی متد حرکت بسازید.',
+  quiz:{q:'وراثت در پایتون در پرانتز کلاس تعریف می‌شود: class B(A) — چه معنایی دارد؟', opts:['B والد A است','A والد B است','مستقل','خطا'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:22, title:'کار با JSON', level:'پیشرفته', desc:'تبدیل داده‌ها به JSON و برعکس.',
+  content:[
+   {h:'JSON', p:'فرمت تبادل داده‌ی سبک. ماژول json در پایتون این کار را انجام می‌دهد.'}
+  ],
+  examples:[
+   {title:'مثال ۱: dumps', code:'import json\ndata = {"name": "علی", "age": 25, "skills": ["Python", "SQL"]}\ns = json.dumps(data, ensure_ascii=False)\nprint(s)',
+    output:'{"name": "علی", "age": 25, "skills": ["Python", "SQL"]}',
+    explanation:'dumps دیکشنری را به رشته JSON تبدیل می‌کند.\nensure_ascii=False برای فارسی.'},
+   {title:'مثال ۲: loads', code:'import json\ns = \'{"name": "علی", "age": 25}\'\ndata = json.loads(s)\nprint(data["name"])\nprint(data["age"])',
+    output:'علی\n25',
+    explanation:'loads رشته را به دیکشنری برمی‌گرداند.'},
+   {title:'مثال ۳: ذخیره در فایل', code:'import json\ndata = {"name": "علی", "age": 25}\nwith open("data.json", "w", encoding="utf-8") as f:\n    json.dump(data, f, ensure_ascii=False, indent=2)\nprint("ذخیره شد")',
+    output:'ذخیره شد',
+    explanation:'json.dump مستقیم در فایل می‌نویسد.\nindent=2 خوانایی.'},
+   {title:'مثال ۴: خواندن از فایل', code:'import json\nwith open("data.json", "r", encoding="utf-8") as f:\n    data = json.load(f)\nprint(data)',
+    output:"{'name': 'علی', 'age': 25}",
+    explanation:'json.load از فایل می‌خواند.'}
+  ],
+  mistakes:['فراموش کردن ensure_ascii=False برای فارسی','ذخیره داده غیرقابل JSON مثل set'],
+  tips:['indent=2 برای خوانایی','json برای ذخیره تنظیمات و داده عالی است'],
+  exercise:'یک دیکشنری از مشخصات خود بسازید و آن را در فایل JSON ذخیره کنید.',
+  quiz:{q:'کدام تابع دیکشنری را به رشته JSON تبدیل می‌کند؟', opts:['json.parse','json.dumps','json.loads','json.dump'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید — فایل در پوشه فعلی ساخته می‌شود.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:23, title:'کار با API', level:'پیشرفته', desc:'ارسال درخواست HTTP و دریافت داده.',
+  content:[
+   {h:'API چیست؟', p:'رابطی برای ارتباط بین دو برنامه است. معمولاً با HTTP و JSON کار می‌کند.'},
+   {h:'کتابخانه requests', p:'با requests.get(url) و requests.post(url, json=...) درخواست می‌فرستیم.'}
+  ],
+  examples:[
+   {title:'مثال ۱: درخواست GET', code:'# pip install requests\nimport requests\nr = requests.get("https://api.github.com/users/torvalds")\nprint(r.status_code)\nprint(r.json()["name"])',
+    output:'200\nLinus Torvalds',
+    explanation:'requests.get درخواست GET می‌فرستد.\nr.json() پاسخ را به دیکشنری تبدیل می‌کند.'},
+   {title:'مثال ۲: خطای HTTP', code:'import requests\ntry:\n    r = requests.get("https://api.github.com/users/doesnotexist123456")\n    r.raise_for_status()\nexcept requests.HTTPError as e:\n    print("خطا:", e)',
+    output:'خطا: 404 Client Error',
+    explanation:'raise_for_status برای کدهای خطا استثنا می‌دهد.'},
+   {title:'مثال ۳: POST با JSON', code:'import requests\n# این کد را روی سرور واقعی تست کنید\ndata = {"title": "test"}\n# r = requests.post("https://httpbin.org/post", json=data)\n# print(r.json())\nprint("برای تست، خطوط کامنت را فعال کنید")',
+    output:'برای تست، خطوط کامنت را فعال کنید',
+    explanation:'requests.post داده JSON می‌فرستد.\nhttpbin.org/post برای تست عالی است.'}
+  ],
+  mistakes:['فراموش کردن نصب requests','نرسیدن به اینترنت','محدودیت Rate Limit','قرار دادن کلید API در کد عمومی'],
+  tips:['همیشه raise_for_status کنید','کلید API را در محیط امن نگه دارید'],
+  exercise:'از API عمومی wttr.in دما را دریافت و چاپ کنید.',
+  quiz:{q:'برای خواندن پاسخ JSON کدام متد است؟', opts:['.text','.json()','.data','.parse()'], ans:1},
+  guide:{
+    mobile:'در Pydroid: requests را از Pip نصب کنید.\n۲. کد را با اینترنت اجرا کنید.',
+    desktop:'در VS Code: pip install requests\n۲. اجرا کنید.'
+  }
+ },
+ {id:24, title:'پایگاه داده', level:'پیشرفته', desc:'کار با SQLite در پایتون.',
+  content:[
+   {h:'SQLite', p:'یک دیتابیس سبک درون‌فایلی است که در کتابخانه‌ی استاندارد پایتون موجود است.'}
+  ],
+  examples:[
+   {title:'مثال ۱: ساخت جدول', code:'import sqlite3\nconn = sqlite3.connect(":memory:")\ncur = conn.cursor()\ncur.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)")\nconn.commit()\nprint("جدول ساخته شد")',
+    output:'جدول ساخته شد',
+    explanation:':memory: دیتابیس موقت در حافظه.\nCREATE TABLE جدول می‌سازد.'},
+   {title:'مثال ۲: درج داده', code:'import sqlite3\nconn = sqlite3.connect(":memory:")\ncur = conn.cursor()\ncur.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)")\ncur.execute("INSERT INTO users (name) VALUES (?)", ("علی",))\ncur.execute("INSERT INTO users (name) VALUES (?)", ("مریم",))\nconn.commit()\nprint("دو رکورد اضافه شد")',
+    output:'دو رکورد اضافه شد',
+    explanation:'? برای پارامتر — در برابر SQL Injection ایمن.'},
+   {title:'مثال ۳: کوئری', code:'import sqlite3\nconn = sqlite3.connect(":memory:")\ncur = conn.cursor()\ncur.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT)")\ncur.execute("INSERT INTO users (name) VALUES (?)", ("علی",))\nconn.commit()\ncur.execute("SELECT * FROM users")\nprint(cur.fetchall())',
+    output:"[(1, 'علی')]",
+    explanation:'SELECT همه رکوردها.\nfetchall لیست تاپل‌ها را برمی‌گرداند.'},
+   {title:'مثال ۴: بستن اتصال', code:'import sqlite3\nconn = sqlite3.connect(":memory:")\nconn.close()\nprint("بسته شد")',
+    output:'بسته شد',
+    explanation:'close() اتصال را می‌بندد.\nبهتر است از with استفاده شود.'}
+  ],
+  mistakes:['ساخت کوئری با رشته مستقیم (خطر SQL Injection)','فراموش کردن commit','فراموش کردن close'],
+  tips:['همیشه از ? برای پارامتر استفاده کنید','از with برای مدیریت اتصال استفاده کنید'],
+  exercise:'جدولی برای مخاطبین بسازید و دو مخاطب اضافه کنید.',
+  quiz:{q:'کدام روش در برابر SQL Injection ایمن است؟', opts:['f-string در کوئری','استفاده از ? برای پارامتر','الحاق رشته','format'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.\n۲. sqlite3 در کتابخانه استاندارد است.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:25, title:'برنامه‌نویسی شبکه', level:'پیشرفته', desc:'سوکت‌ها و ارتباط شبکه‌ای.',
+  content:[
+   {h:'سوکت', p:'نقطه‌ی پایانی ارتباط شبکه است. در پایتون با ماژول socket کار می‌کنیم.'},
+   {h:'کلاینت/سرور', p:'سرور روی پورت گوش می‌دهد و کلاینت به آن وصل می‌شود.'}
+  ],
+  examples:[
+   {title:'مثال ۱: دریافت IP دامنه', code:'import socket\nip = socket.gethostbyname("example.com")\nprint("IP:", ip)',
+    output:'IP: 93.184.216.34',
+    explanation:'gethostbyname IP دامنه را برمی‌گرداند.'},
+   {title:'مثال ۲: سرور ساده (در ترمینال جدا)', code:'import socket\nserver = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\nserver.bind(("localhost", 9999))\nserver.listen(1)\nprint("سرور گوش می‌دهد...")\nconn, addr = server.accept()\nprint("اتصال از:", addr)\nconn.send(b"Hello")\nconn.close()',
+    output:'سرور گوش می‌دهد...\nاتصال از: (\'127.0.0.1\', 54321)',
+    explanation:'AF_INET برای IPv4.\nSOCK_STREAM برای TCP.\nlisten منتظر اتصال.'},
+   {title:'مثال ۳: کلاینت ساده', code:'import socket\ns = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\ns.connect(("localhost", 9999))\ndata = s.recv(1024)\nprint("دریافت:", data)\ns.close()',
+    output:'دریافت: b\'Hello\'',
+    explanation:'connect به سرور وصل می‌شود.\nrecv داده می‌گیرد.'}
+  ],
+  mistakes:['فراموش کردن close','پورت اشغال‌شده','نبودن دسترسی در محیط محدود'],
+  tips:['برای تست محلی از localhost استفاده کنید','هرگز پورت‌های عمومی را بدون امنیت باز نکنید'],
+  exercise:'یک سرور محلی ساده بسازید که به هر اتصال پیام خوشامد بفرستد.',
+  quiz:{q:'کدام ماژول برای سوکت‌ها استفاده می‌شود؟', opts:['net','socket','http','tcp'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید — ممکن است نیاز به دسترسی شبکه داشته باشد.\n۲. برای تست از localhost.',
+    desktop:'در VS Code دو ترمینال باز کنید (سرور و کلاینت).'
+  }
+ },
+ {id:26, title:'ساخت ربات', level:'پیشرفته', desc:'ساخت ربات تلگرام با پایتون.',
+  content:[
+   {h:'ربات تلگرام', p:'با کتابخانه python-telegram-bot یا Aiogram می‌توان ربات ساخت. توکن از BotFather گرفته می‌شود.'}
+  ],
+  examples:[
+   {title:'مثال ۱: ساختار ربات', code:'# pip install python-telegram-bot\n# from telegram.ext import Application, CommandHandler\n#\n# async def start(update, context):\n#     await update.message.reply_text("سلام! من ربات تو هستم.")\n#\n# app = Application.builder().token("YOUR_TOKEN").build()\n# app.add_handler(CommandHandler("start", start))\n# app.run_polling()\nprint("توکن را در متغیر محیطی نگه دارید")',
+    output:'توکن را در متغیر محیطی نگه دارید',
+    explanation:'توکن از BotFather.\nCommandHandler دستور /start را می‌گیرد.'},
+   {title:'مثال ۲: خواندن توکن از env', code:'import os\n# token = os.environ.get("BOT_TOKEN")\n# print("توکن:", token)\nprint("با os.environ.get امن است")',
+    output:'با os.environ.get امن است',
+    explanation:'توکن را در متغیر محیطی (env) نگه دارید، نه در کد.'}
+  ],
+  mistakes:['قرار دادن توکن در کد','فراموش کردن نصب کتابخانه','بلاک شدن در بعضی کشورها'],
+  tips:['توکن را در .env نگه دارید','از try/except در handler استفاده کنید'],
+  exercise:'یک ربات بسازید که به /hello پاسخ دهد.',
+  quiz:{q:'توکن ربات تلگرام از کجا گرفته می‌شود؟', opts:['BotFather','GitHub','یک API','پایتون'], ans:0},
+  guide:{
+    mobile:'ساخت ربات روی موبایل سخت است — بهتر است روی کامپیوتر یا سرور اجرا شود.\n۲. در Pydroid می‌توانید کد را تست کنید.',
+    desktop:'در VS Code یا سرور اجرا کنید.\n۲. pip install python-telegram-bot'
+  }
+ },
+ {id:27, title:'ساخت بازی', level:'پیشرفته', desc:'ساخت بازی حدس عدد و بازی با pygame.',
+  content:[
+   {h:'بازی حدس عدد', p:'یک بازی ساده‌ی متنی: برنامه عددی تصادفی انتخاب می‌کند و کاربر حدس می‌زند.'},
+   {h:'pygame', p:'برای بازی‌های گرافیکی از pygame استفاده می‌شود.'}
+  ],
+  examples:[
+   {title:'مثال ۱: حدس عدد', code:'import random\nsecret = random.randint(1, 10)\nfor tries in range(3):\n    guess = int(input("حدس بزن (۱ تا ۱۰): "))\n    if guess == secret:\n        print("بردی! 🎉")\n        break\n    elif guess < secret:\n        print("کمتره")\n    else:\n        print("بیشتره")\nelse:\n    print("باختی! عدد:", secret)',
+    output:'حدس بزن: 5\nکمتره\nحدس بزن: 8\nبیشتره\nحدس بزن: 9\nبردی! 🎉',
+    explanation:'random.randint عدد تصادفی.\nfor ۳ تلاش.\nbreak وقتی برد.\nelse بعد از حلقه (اگر break نشد).'},
+   {title:'مثال ۲: سنگ کاغذ قیچی', code:'import random\nchoices = ["سنگ", "کاغذ", "قیچی"]\nfor _ in range(3):\n    user = input("انتخاب: ")\n    cpu = random.choice(choices)\n    print("کامپیوتر:", cpu)\n    if user == cpu: print("مساوی")\n    elif (user=="سنگ" and cpu=="قیچی") or (user=="کاغذ" and cpu=="سنگ") or (user=="قیچی" and cpu=="کاغذ"):\n        print("تو بردی")\n    else: print("کامپیوتر برد")',
+    output:'انتخاب: سنگ\nکامپیوتر: قیچی\nتو بردی',
+    explanation:'random.choice یکی از گزینه‌ها.\nشرایط برد.'},
+   {title:'مثال ۳: pygame (گرافیکی)', code:'# pip install pygame\n# import pygame\n# pygame.init()\n# screen = pygame.display.set_mode((400, 300))\n# pygame.display.set_caption("بازی من")\n# running = True\n# while running:\n#     for event in pygame.event.get():\n#         if event.type == pygame.QUIT:\n#             running = False\n#     screen.fill((0, 0, 0))\n#     pygame.display.flip()\n# pygame.quit()\nprint("pygame نیاز به نمایشگر دارد")',
+    output:'pygame نیاز به نمایشگر دارد',
+    explanation:'pygame برای بازی‌های گرافیکی.\nحلقه اصلی بازی.'}
+  ],
+  mistakes:['فراموش کردن تبدیل int','فراموش کردن محدود کردن تعداد تلاش‌ها','pygame روی محیط بدون نمایشگر اجرا نمی‌شود'],
+  tips:['برای بازی‌های گرافیکی pygame را یاد بگیرید','از حالت‌های مختلف بازی شروع کنید'],
+  exercise:'بازی سنگ کاغذ قیچی را با پایتون پیاده‌سازی کنید.',
+  quiz:{q:'کدام ماژول عدد تصادفی تولید می‌کند؟', opts:['math','random','time','os'], ans:1},
+  guide:{
+    mobile:'در Pydroid: بازی‌های متنی اجرا می‌شوند.\n۲. برای pygame روی موبایل نیاز به محیط خاص (مثل Replit) دارید.',
+    desktop:'در VS Code: pygame را با pip نصب کنید.\n۲. بازی‌های گرافیکی را اجرا کنید.'
+  }
+ },
+ {id:28, title:'ساخت برنامه‌های کاربردی', level:'پیشرفته', desc:'ساخت ماشین‌حساب، مدیر کار و... .',
+  content:[
+   {h:'برنامه‌های کاربردی', p:'با ترکیب مفاهیم قبلی می‌توان برنامه‌های کاربردی مفیدی ساخت.'}
+  ],
+  examples:[
+   {title:'مثال ۱: ماشین‌حساب', code:'def calculator():\n    op = input("عملگر (+, -, *, /): ")\n    a = float(input("عدد اول: "))\n    b = float(input("عدد دوم: "))\n    if op == "+": print("نتیجه:", a + b)\n    elif op == "-": print("نتیجه:", a - b)\n    elif op == "*": print("نتیجه:", a * b)\n    elif op == "/": print("نتیجه:", a / b if b != 0 else "تقسیم بر صفر")\n    else: print("عملگر نامعتبر")\ncalculator()',
+    output:'عملگر: +\nعدد اول: 5\nعدد دوم: 3\nنتیجه: 8.0',
+    explanation:'ورودی‌ها را می‌گیرد.\nبر اساس عملگر محاسبه می‌کند.'},
+   {title:'مثال ۲: مدیر کار (To-Do)', code:'tasks = []\nwhile True:\n    cmd = input("add/list/quit: ")\n    if cmd == "add":\n        tasks.append(input("کار: "))\n    elif cmd == "list":\n        for i, t in enumerate(tasks, 1): print(i, t)\n    elif cmd == "quit":\n        break\n    else:\n        print("نامعتبر")',
+    output:'add/list/quit: add\nکار: یادگیری پایتون\nadd/list/quit: list\n1 یادگیری پایتون\nadd/list/quit: quit',
+    explanation:'حلقه بی‌پایان با منوی متنی.\nلیست tasks.'},
+   {title:'مثال ۳: مدیر مخاطبین', code:'contacts = {}\ncontacts["علی"] = "0912..."\ncontacts["مریم"] = "0913..."\nfor name, phone in contacts.items():\n    print(f"{name}: {phone}")',
+    output:'علی: 0912...\nمریم: 0913...',
+    explanation:'دیکشنری برای ذخیره مخاطبین.'}
+  ],
+  mistakes:['عدم بررسی تقسیم بر صفر','عدم بررسی ورودی نامعتبر','حلقه بدون شرط خروج'],
+  tips:['برای هر برنامه از توابع جداگانه استفاده کنید','خطاها را مدیریت کنید'],
+  exercise:'برنامه‌ی مدیر کار (To-Do List) با منوی متنی بنویسید.',
+  quiz:{q:'برای تبدیل ورودی به عدد اعشاری از چه استفاده می‌شود؟', opts:['int()','float()','str()','bool()'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید — کیبورد لمسی برای input.',
+    desktop:'در VS Code با ترمینال داخلی اجرا کنید.'
+  }
+ },
+ {id:29, title:'مباحث پیشرفته پایتون', level:'پیشرفته', desc:'دکوریتورها، جنریتورها، async و... .',
+  content:[
+   {h:'دکوریتور', p:'دکوریتور تابعی است که تابع دیگری را می‌گیرد و رفتار آن را تغییر می‌دهد.'},
+   {h:'جنریتور', p:'با yield تابع می‌تواند مقادیر را یکی‌یکی تولید کند و حافظه را بهینه کند.'},
+   {h:'async/await', p:'برای برنامه‌نویسی ناهمگام (asynchronous) استفاده می‌شود.'}
+  ],
+  examples:[
+   {title:'مثال ۱: دکوریتور', code:'def my_decorator(func):\n    def wrapper():\n        print("قبل از اجرا")\n        func()\n        print("بعد از اجرا")\n    return wrapper\n@my_decorator\ndef say():\n    print("سلام!")\nsay()',
+    output:'قبل از اجرا\nسلام!\nبعد از اجرا',
+    explanation:'دکوریتور تابع را می‌گیرد و نسخه‌ی جدید برمی‌گرداند.\n@my_decorator تزئین می‌کند.'},
+   {title:'مثال ۲: جنریتور', code:'def counter():\n    for i in range(3):\n        yield i\nfor n in counter():\n    print("جنریتور:", n)',
+    output:'جنریتور: 0\nجنریتور: 1\nجنریتور: 2',
+    explanation:'yield مقادیر را یکی‌یکی تولید می‌کند.\nحافظه کمتری مصرف می‌کند.'},
+   {title:'مثال ۳: async/await', code:'import asyncio\nasync def say_after(delay, msg):\n    await asyncio.sleep(delay)\n    print(msg)\nasync def main():\n    await say_after(1, "اول")\n    await say_after(1, "دوم")\nasyncio.run(main())',
+    output:'اول\nدوم',
+    explanation:'async تابع ناهمگام.\nawait منتظر می‌ماند.'},
+   {title:'مثال ۴: List Comprehension', code:'nums = [1, 2, 3, 4, 5]\nsquares = [x*x for x in nums]\nprint(squares)\nevens = [x for x in nums if x % 2 == 0]\nprint(evens)',
+    output:'[1, 4, 9, 16, 25]\n[2, 4]',
+    explanation:'لیست درک در یک خط.\nبا شرط if فیلتر می‌کند.'}
+  ],
+  mistakes:['فراموش کردن return wrapper','جنریتور بدون yield','فراموش کردن await'],
+  tips:['از functools.wraps استفاده کنید','جنریتورها برای پردازش جریان داده عالی‌اند'],
+  exercise:'دکوریتوری بنویسید که زمان اجرای یک تابع را اندازه بگیرد.',
+  quiz:{q:'برای تولید مقادیر یکی‌یکی از چه کلمه‌ای استفاده می‌شود؟', opts:['return','yield','async','await'], ans:1},
+  guide:{
+    mobile:'در Pydroid اجرا کنید — async/await پشتیبانی می‌شود.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ }
+];
+
+/* ============================================================
+   CYBER DATA — 14 درس
+   ============================================================ */
+const CYBER = [
+ {id:1, title:'آشنایی با امنیت سایبری', desc:'مفاهیم پایه و سه‌گانه CIA.',
+  content:[
+   {h:'امنیت سایبری چیست؟', p:'محافظت از سیستم‌ها، شبکه‌ها و داده‌ها در برابر دسترسی غیرمجاز.'},
+   {h:'سه‌گانه CIA', list:['محرمانگی (Confidentiality)','یکپارچگی (Integrity)','در دسترس بودن (Availability)']},
+   {h:'دفاع عمیق', p:'چندین لایه دفاعی: فایروال، آنتی‌ویروس، رمزنگاری، احراز هویت چندعاملی.'}
+  ],
+  examples:[
+   {title:'مثال ۱: بررسی قدرت رمز', code:'import re\ndef is_strong(pw):\n    return all([len(pw)>=12, re.search(r"[A-Z]",pw), re.search(r"[a-z]",pw), re.search(r"[0-9]",pw)])\nprint(is_strong("Weak123"))\nprint(is_strong("Strong@Pass2024"))',
+    output:'False\nTrue', explanation:'بررسی طول و ترکیب کاراکترها.'},
+   {title:'مثال ۲: هش SHA-256', code:'import hashlib\ntext = "سلام"\nh = hashlib.sha256(text.encode("utf-8")).hexdigest()\nprint(h[:32], "...")',
+    output:'(بخشی از هش)...', explanation:'هش برگشت‌پذیر نیست.'}
+  ],
+  mistakes:['تکیه بر یک لایه امنیتی','نادیده گرفتن آموزش کاربران'],
+  tips:['امنیت فرآیند است نه محصول','اصل حداقل دسترسی'],
+  exercise:'۵ رمز ضعیف و دلیل ضعف هرکدام.',
+  quiz:{q:'کدام جزء سه‌گانه CIA نیست؟', opts:['محرمانگی','یکپارچگی','سرعت','در دسترس بودن'], ans:2},
+  guide:{
+    mobile:'در Pydroid اجرا کنید.',
+    desktop:'در VS Code اجرا کنید.'
+  }
+ },
+ {id:2, title:'مفاهیم شبکه', desc:'پروتکل‌ها، مدل OSI و پورت‌ها.',
+  content:[
+   {h:'مدل OSI', p:'هفت لایه: فیزیکی، پیوند داده، شبکه، انتقال، نشست، نمایش، کاربرد.'},
+   {h:'پروتکل‌های مهم', list:['TCP/IP','HTTP/HTTPS','DNS','FTP','SSH']}
+  ],
+  examples:[
+   {title:'مثال ۱: پورت‌های رایج', code:'PORTS = {"HTTP": 80, "HTTPS": 443, "SSH": 22, "FTP": 21, "DNS": 53}\nfor name, port in PORTS.items():\n    print(f"{name}: {port}")',
+    output:'HTTP: 80\nHTTPS: 443\nSSH: 22\nFTP: 21\nDNS: 53',
+    explanation:'دیکشنری پورت‌ها.\nپیمایش با items.'}
+  ],
+  mistakes:['باز گذاشتن پورت‌های غیرضروری','استفاده از پروتکل‌های رمزنگاری‌نشده'],
+  tips:['پورت‌های باز را مرتب بررسی کنید','فایروال'],
+  exercise:'سه پروتکل امن و سه ناامن را نام ببرید.',
+  quiz:{q:'پورت پیش‌فرض HTTPS؟', opts:['80','443','22','21'], ans:1},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ },
+ {id:3, title:'آدرس IP و DNS', desc:'درک آدرس‌دهی و سیستم نام دامنه.',
+  content:[
+   {h:'IP', p:'شناسه دستگاه در شبکه. IPv4 و IPv6.'},
+   {h:'DNS', p:'ترجمه نام دامنه به IP؛ دفترچه تلفن اینترنت.'}
+  ],
+  examples:[
+   {title:'مثال ۱: اعتبارسنجی IP', code:'import re\ndef valid_ip(ip):\n    if not re.match(r"^(\\d{1,3}\\.){3}\\d{1,3}$", ip): return False\n    return all(0 <= int(p) <= 255 for p in ip.split("."))\nprint(valid_ip("192.168.1.1"))\nprint(valid_ip("999.1.1.1"))',
+    output:'True\nFalse', explanation:'regex و بررسی محدوده اعداد.'}
+  ],
+  mistakes:['اعتماد به DNS بدون بررسی','تغییر DNS بدون آگاهی'],
+  tips:['DNS امن 1.1.1.1','DNSSEC'],
+  exercise:'بررسی private بودن IP.',
+  quiz:{q:'وظیفه DNS؟', opts:['رمزنگاری','ترجمه نام به IP','مدیریت پورت','مسیریابی'], ans:1},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ },
+ {id:4, title:'امنیت رمز عبور', desc:'مدیریت امن رمزها و ذخیره‌سازی.',
+  content:[
+   {h:'چرا رمز مهم است؟', p:'رمز ضعیف دروازه حساب‌های حساس است. Brute Force و Dictionary رایج‌اند.'},
+   {h:'قوانین رمز قوی', list:['حداقل ۱۲ کاراکتر','ترکیب حروف و اعداد و نماد','یک رمز متفاوت برای هر سرویس','مدیر رمز','2FA']}
+  ],
+  examples:[
+   {title:'مثال ۱: امتیاز رمز', code:'import re\ndef strength(pw):\n    s = 0\n    if len(pw) >= 8: s += 1\n    if re.search(r"[A-Z]", pw): s += 1\n    if re.search(r"[0-9]", pw): s += 1\n    if re.search(r"[!@#$%^&*]", pw): s += 1\n    return ["ضعیف","متوسط","خوب","قوی"][min(s, 3)]\nprint(strength("123456"))\nprint(strength("Strong@Pass1"))',
+    output:'ضعیف\nقوی', explanation:'امتیازدهی بر اساس معیارها.'}
+  ],
+  mistakes:['رمز مشترک','ذخیره در فایل متنی'],
+  tips:['Bitwarden یا KeePass','2FA'],
+  exercise:'بهبود ۵ رمز ضعیف.',
+  quiz:{q:'کدام رمز قوی‌تر است؟', opts:['password123','12345678','!K9#mP2$vL7@','qwerty'], ans:2},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ },
+ {id:5, title:'رمزنگاری', desc:'رمزنگاری متقارن و نامتقارن.',
+  content:[
+   {h:'متقارن', p:'یک کلید برای هر دو کار. سریع اما توزیع کلید چالش. مثل AES.'},
+   {h:'نامتقارن', p:'دو کلید عمومی و خصوصی. مثل RSA.'}
+  ],
+  examples:[
+   {title:'مثال ۱: رمز سزار', code:'def caesar(text, shift):\n    r = ""\n    for ch in text:\n        if ch.isalpha():\n            base = ord("a") if ch.islower() else ord("A")\n            r += chr((ord(ch)-base+shift)%26+base)\n        else: r += ch\n    return r\nprint(caesar("hello", 3))\nprint(caesar("khoor", -3))',
+    output:'khoor\nhello', explanation:'رمز سزار — فقط آموزشی.'}
+  ],
+  mistakes:['الگوریتم ضعیف در محیط واقعی','مدیریت نادرست کلید'],
+  tips:['cryptography برای واقعی','AES-256'],
+  exercise:'تست سزار با shift=5.',
+  quiz:{q:'در نامتقارن چند کلید داریم؟', opts:['۱','۲','۳','۴'], ans:1},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ },
+ {id:6, title:'هش کردن اطلاعات', desc:'تفاوت هش با رمزنگاری.',
+  content:[
+   {h:'هش چیست؟', p:'تبدیل ورودی با طول دلخواه به خروجی ثابت. برگشت‌پذیر نیست.'},
+   {h:'الگوریتم‌ها', list:['SHA-256','SHA-3','bcrypt (برای رمز)','Argon2']}
+  ],
+  examples:[
+   {title:'مثال ۱: SHA-256', code:'import hashlib\ntext = "سلام دنیا"\nh = hashlib.sha256(text.encode("utf-8")).hexdigest()\nprint("SHA-256:", h[:20] + "...")\nprint("طول:", len(h))',
+    output:'SHA-256: ...\nطول: 64', explanation:'هش طول ثابت دارد.'}
+  ],
+  mistakes:['MD5 و SHA-1 برای رمز','هش بدون Salt'],
+  tips:['bcrypt/Argon2 برای رمز','Salt مانع Rainbow Table'],
+  exercise:'مقایسه هش دو متن.',
+  quiz:{q:'کدام ویژگی هش است؟', opts:['برگشت‌پذیر','طول ثابت خروجی','کلید دارد','کندتر'], ans:1},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ },
+ {id:7, title:'فیشینگ و شناسایی آن', desc:'شناسایی ایمیل و سایت فیشینگ.',
+  content:[
+   {h:'فیشینگ چیست؟', p:'فریب کاربر برای افشای اطلاعات حساس.'},
+   {h:'نشانه‌ها', list:['آدرس شبیه اما متفاوت','فوریت و تهدید','درخواست اطلاعات محرمانه','لینک مشکوک']}
+  ],
+  examples:[
+   {title:'مثال ۱: بررسی URL', code:'from urllib.parse import urlparse\ndef check(url):\n    p = urlparse(url)\n    w = []\n    if p.scheme != "https": w.append("غیر HTTPS")\n    if "@" in url: w.append("@")\n    if any(k in url.lower() for k in ["login","verify"]): w.append("کلمه مشکوک")\n    return w or ["عادی"]\nprint(check("https://example.com"))\nprint(check("http://login-secure.evil.com"))',
+    output:"['عادی']\n['غیر HTTPS', 'کلمه مشکوک']", explanation:'بررسی scheme، @، کلمات مشکوک.'}
+  ],
+  mistakes:['اعتماد به لینک ایمیل','ورود در سایت ناشناس'],
+  tips:['آدرس را با دقت بخوانید','از آدرس مستقیم وارد شوید'],
+  exercise:'سه ایمیل فیشینگ فرضی.',
+  quiz:{q:'کدام نشانه بیشترین احتمال فیشینگ را دارد؟', opts:['HTTPS','آدرس شبیه با دامنه متفاوت','امضای دیجیتال','اسم درست'], ans:1},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ },
+ {id:8, title:'امنیت وب‌سایت', desc:'آسیب‌پذیری‌های رایج.',
+  content:[
+   {h:'OWASP Top 10', list:['Injection','Broken Authentication','Sensitive Data Exposure','XSS','Broken Access Control']},
+   {h:'اصل طلایی', p:'هرگز به ورودی کاربر اعتماد نکنید.'}
+  ],
+  examples:[
+   {title:'مثال ۱: SQL Injection امن', code:'import sqlite3\nconn = sqlite3.connect(":memory:")\ncur = conn.cursor()\ncur.execute("CREATE TABLE users (name TEXT)")\ncur.execute("INSERT INTO users VALUES (?)", ("علی",))\ncur.execute("SELECT * FROM users WHERE name = ?", ("علی",))\nprint(cur.fetchall())\nconn.close()',
+    output:"[('علی',)]", explanation:'پارامتر ? در برابر SQL Injection ایمن است.'}
+  ],
+  mistakes:['الحاق رشته در کوئری','اعتماد به ورودی'],
+  tips:['اعتبارسنجی ورودی','فریمورک امن'],
+  exercise:'نمونه XSS و راه اصلاح.',
+  quiz:{q:'رایج‌ترین آسیب‌پذیری وب؟', opts:['SQL Injection','RAM','تایپ','پورت'], ans:0},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ },
+ {id:9, title:'امنیت برنامه‌های پایتون', desc:'روش‌های امن نوشتن کد پایتون.',
+  content:[
+   {h:'اصول', list:['اعتبارسنجی ورودی','رمز امن (bcrypt)','متغیر محیطی برای کلید','به‌روزرسانی کتابخانه','اجتناب از eval و exec']}
+  ],
+  examples:[
+   {title:'مثال ۱: اعتبارسنجی', code:'import re\ndef safe_username(name):\n    if not re.match(r"^[a-zA-Z0-9_]{3,20}$", name):\n        raise ValueError("نام کاربری نامعتبر")\n    return name\nprint(safe_username("ali_123"))',
+    output:'ali_123', explanation:'regex برای اعتبارسنجی.'}
+  ],
+  mistakes:['eval روی ورودی','کلید API در کد'],
+  tips:['پکیج به‌روز','Bandit برای بررسی'],
+  exercise:'اعتبارسنجی ایمیل با regex.',
+  quiz:{q:'کدام تابع خطرناک است؟', opts:['print','eval','int','len'], ans:1},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ },
+ {id:10, title:'شناسایی آسیب‌پذیری‌ها', desc:'ابزارها و روش‌های اسکن امن.',
+  content:[
+   {h:'ابزارها', list:['Nmap','OWASP ZAP','Bandit','Nikto','Burp Suite']},
+   {h:'اخلاق', p:'هرگز ابزار اسکن را روی سیستم‌های بدون مجوز اجرا نکنید.'}
+  ],
+  examples:[
+   {title:'مثال ۱: اسکنر ساده', code:'P = ["eval(","exec(","os.system("]\ndef scan(code):\n    issues = []\n    for i, l in enumerate(code.splitlines(), 1):\n        for p in P:\n            if p in l: issues.append((i, p))\n    return issues\nprint(scan("x=1\\neval(x)"))',
+    output:"[(2, 'eval(')]", explanation:'بررسی الگوهای خطرناک.'}
+  ],
+  mistakes:['اسکن بدون مجوز','اعتماد بیش از حد به ابزار'],
+  tips:['محیط آزمایشگاهی','تست نفوذ مجاز'],
+  exercise:'اسکنر برای کلمه password.',
+  quiz:{q:'ابزار اسکن کد پایتون؟', opts:['Nmap','Bandit','ZAP','Nikto'], ans:1},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ },
+ {id:11, title:'امنیت پایگاه داده', desc:'حفاظت از داده‌ها در دیتابیس.',
+  content:[
+   {h:'اصول', list:['حداقل دسترسی','رمزنگاری داده حساس','پشتیبان منظم','به‌روزرسانی DBMS','مانیتورینگ لاگ']}
+  ],
+  examples:[
+   {title:'مثال ۱: رمز با bcrypt', code:'# pip install bcrypt\n# import bcrypt\n# pw = b"my_strong_password"\n# hashed = bcrypt.hashpw(pw, bcrypt.gensalt())\n# print(hashed)\nprint("نیاز به نصب bcrypt")',
+    output:'نیاز به نصب bcrypt', explanation:'bcrypt برای رمزها.'}
+  ],
+  mistakes:['ذخیره رمز ساده','دسترسی همه‌کاره'],
+  tips:['هش رمز','Salt تصادفی'],
+  exercise:'جدول با رمز هش‌شده.',
+  quiz:{q:'کدام روش امن‌تر است؟', opts:['متن ساده','SHA خالی','bcrypt با Salt','Base64'], ans:2},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ },
+ {id:12, title:'مفاهیم تست نفوذ', desc:'آزمون نفوذ اخلاقی.',
+  content:[
+   {h:'تست نفوذ چیست؟', p:'شبیه‌سازی حملات مجاز برای یافتن آسیب‌پذیری.'},
+   {h:'مراحل', list:['برنامه‌ریزی و مجوز','اطلاعات‌جمعی','اسکن','بهره‌برداری','گزارش']},
+   {h:'قانونی', p:'تست بدون مجوز کتبی جرم است.'}
+  ],
+  examples:[
+   {title:'مثال ۱: چک‌لیست', code:'checklist = ["مجوز کتبی","محدوده تست","زمان تست","محیط جدا","گزارش محرمانه"]\nfor i, x in enumerate(checklist, 1):\n    print(f"{i}. {x}")',
+    output:'1. مجوز کتبی\n2. محدوده تست\n...', explanation:'چک‌لیست اخلاقی.'}
+  ],
+  mistakes:['بدون مجوز','آسیب به سیستم'],
+  tips:['محیط آزمایشگاهی','ابزار قانونی'],
+  exercise:'چک‌لیست شخصی.',
+  quiz:{q:'اولین مرحله تست نفوذ؟', opts:['اسکن','برنامه‌ریزی و مجوز','بهره‌برداری','گزارش'], ans:1},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ },
+ {id:13, title:'اصول امنیت سیستم‌عامل', desc:'سخت‌سازی سیستم‌عامل.',
+  content:[
+   {h:'اصول', list:['به‌روزرسانی','حساب محدود','فایروال','رمزنگاری دیسک','غیرفعال کردن سرویس غیرضروری']}
+  ],
+  examples:[
+   {title:'مثال ۱: لیست سخت‌سازی', code:'steps = ["به‌روزرسانی OS","فایروال","کاربر استاندارد","رمزنگاری دیسک"]\nfor s in steps:\n    print("-", s)',
+    output:'- به‌روزرسانی OS\n...', explanation:'مراحل سخت‌سازی.'}
+  ],
+  mistakes:['کار با root','فایروال خاموش'],
+  tips:['حداقل دسترسی','رمزنگاری دیسک'],
+  exercise:'سه سرویس غیرضروری را غیرفعال کنید.',
+  quiz:{q:'کدام به امنیت کمک نمی‌کند؟', opts:['به‌روزرسانی','فایروال','کار همیشگی با root','رمزنگاری'], ans:2},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ },
+ {id:14, title:'روش‌های محافظت از اطلاعات', desc:'پشتیبان‌گیری و رمزنگاری.',
+  content:[
+   {h:'اصول طلایی', list:['قانون 3-2-1','رمزنگاری داده حساس','مدیر رمز','2FA','بررسی دوره‌ای دسترسی']},
+   {h:'قانون 3-2-1', p:'۳ نسخه، ۲ رسانه، ۱ نسخه در جای دیگر.'}
+  ],
+  examples:[
+   {title:'مثال ۱: پشتیبان‌گیری', code:'import shutil, os\ndef backup(src, dst):\n    if not os.path.exists(src):\n        print("مسیر مبدا وجود ندارد")\n        return\n    if not os.path.exists(dst): os.makedirs(dst)\n    shutil.copy2(src, os.path.join(dst, os.path.basename(src)+".bak"))\n    print("پشتیبان ساخته شد")\nprint("آماده استفاده روی سیستم شما")',
+    output:'آماده استفاده روی سیستم شما', explanation:'کپی فایل با shutil.'}
+  ],
+  mistakes:['پشتیبان فقط روی یک دستگاه','عدم تست بازیابی'],
+  tips:['تست بازیابی','رمزنگاری پشتیبان'],
+  exercise:'برنامه کپی پوشه.',
+  quiz:{q:'قانون 3-2-1 چند نسخه پشتیبان؟', opts:['۳','۲','۱','۴'], ans:0},
+  guide:{mobile:'در Pydroid اجرا کنید.', desktop:'در VS Code اجرا کنید.'}
+ }
+];
+
+/* ============================================================
+   PROJECTS DATA — 9 پروژه
+   ============================================================ */
+const PROJECTS = [
+ {id:1, title:'ماشین‌حساب ساده', desc:'عملیات جمع، تفریق، ضرب و تقسیم با مدیریت خطا.',
+  code:'def calc(op, a, b):\n    try:\n        if op == "+": return a + b\n        if op == "-": return a - b\n        if op == "*": return a * b\n        if op == "/": return a / b\n        return "عملگر نامعتبر"\n    except ZeroDivisionError:\n        return "تقسیم بر صفر!"\nprint(calc("+", 5, 3))\nprint(calc("/", 5, 0))\nprint(calc("*", 4, 6))',
+  run:'کپی در محیط اجرا یا فایل calculator.py.'},
+ {id:2, title:'بازی حدس عدد', desc:'حدس عدد تصادفی با راهنمایی بیشتر/کمتر.',
+  code:'import random\nsecret = random.randint(1, 50)\ntries = 0\nwhile True:\n    try:\n        g = int(input("حدس: "))\n    except ValueError:\n        print("عدد وارد کن")\n        continue\n    tries += 1\n    if g < secret: print("بیشتر")\n    elif g > secret: print("کمتر")\n    else:\n        print(f"بردی در {tries} تلاش")\n        break',
+  run:'در محیط تعاملی اجرا کنید.'},
+ {id:3, title:'دفترچه مخاطبین', desc:'ذخیره و جست‌وجوی مخاطبین.',
+  code:'contacts = {}\ndef add(name, phone): contacts[name] = phone\ndef search(name): return contacts.get(name, "پیدا نشد")\nadd("علی", "0912...")\nadd("مریم", "0913...")\nprint(search("علی"))\nprint(search("حسین"))\nprint(contacts)',
+  run:'کد را اجرا کنید.'},
+ {id:4, title:'مدیریت کارها (To-Do)', desc:'افزودن، حذف و نمایش کارها.',
+  code:'tasks = []\ndef add(t): tasks.append(t); print("اضافه شد")\ndef remove(t):\n    if t in tasks: tasks.remove(t); print("حذف شد")\n    else: print("پیدا نشد")\ndef show():\n    for i, t in enumerate(tasks, 1): print(i, t)\nadd("یادگیری پایتون")\nadd("تمرین کدنویسی")\nshow()\nremove("تمرین کدنویسی")\nshow()',
+  run:'کد را اجرا کنید.'},
+ {id:5, title:'سنگ کاغذ قیچی', desc:'بازی کلاسیک با کامپیوتر.',
+  code:'import random\nchoices = ["سنگ","کاغذ","قیچی"]\nfor _ in range(3):\n    user = input("انتخاب: ")\n    cpu = random.choice(choices)\n    print("کامپیوتر:", cpu)\n    if user == cpu: print("مساوی")\n    elif (user=="سنگ" and cpu=="قیچی") or (user=="کاغذ" and cpu=="سنگ") or (user=="قیچی" and cpu=="کاغذ"):\n        print("تو بردی")\n    else: print("کامپیوتر برد")',
+  run:'محیط تعاملی.'},
+ {id:6, title:'ربات ساده', desc:'ربات پاسخ‌گوی مبتنی بر قوانین.',
+  code:'def bot(m):\n    m = m.lower()\n    if "سلام" in m: return "سلام! چطور کمک کنم؟"\n    if "اسم" in m: return "ربات آموزشی"\n    if "خداحافظ" in m: return "خدانگهدار!"\n    return "متوجه نشدم"\nfor x in ["سلام","اسمت چیه؟","خداحافظ"]:\n    print("کاربر:", x)\n    print("ربات:", bot(x))',
+  run:'اجرا کنید.'},
+ {id:7, title:'مدیریت فایل', desc:'لیست کردن فایل‌ها در پوشه.',
+  code:'import os\ndef list_dir(path="."):\n    if not os.path.isdir(path):\n        print("مسیر نامعتبر")\n        return\n    for f in os.listdir(path):\n        full = os.path.join(path, f)\n        size = os.path.getsize(full) if os.path.isfile(full) else "-"\n        print(f, size)\nlist_dir(".")',
+  run:'روی سیستم خود اجرا کنید.'},
+ {id:8, title:'بررسی قدرت رمز', desc:'ابزار ساده بررسی رمز.',
+  code:'import re\ndef strength(pw):\n    s = 0\n    if len(pw) >= 8: s += 1\n    if re.search(r"[A-Z]", pw): s += 1\n    if re.search(r"[a-z]", pw): s += 1\n    if re.search(r"[0-9]", pw): s += 1\n    if re.search(r"[!@#$%^&*]", pw): s += 1\n    return ["ضعیف","ضعیف","متوسط","خوب","قوی","خیلی قوی"][min(s,5)]\nprint(strength("123456"))\nprint(strength("Strong@Pass1"))',
+  run:'اجرا و تست رمزهای مختلف.'},
+ {id:9, title:'مدیریت هزینه‌ها', desc:'ثبت و گزارش هزینه‌ها.',
+  code:'expenses = []\ndef add(t, a): expenses.append({"title": t, "amount": a})\ndef total(): return sum(e["amount"] for e in expenses)\nadd("کتاب", 50000)\nadd("اینترنت", 30000)\nprint("هزینه‌ها:", expenses)\nprint("جمع:", total())',
+  run:'اجرا کنید.'}
+];
+
+/* ============================================================
+   SAMPLES — جدا برای موبایل و کامپیوتر
+   ============================================================ */
+const SAMPLES = {
+ desktop: [
+  {name:'سلام دنیا', code:'print("سلام دنیا!")'},
+  {name:'حلقه و شرط', code:'for i in range(10):\n    if i % 2 == 0:\n        print(i, "زوج")\n    else:\n        print(i, "فرد")'},
+  {name:'لیست و مرتب‌سازی', code:'nums = [3,1,4,1,5]\nnums.sort()\nprint(nums)\nprint("جمع:", sum(nums))'},
+  {name:'تابع', code:'def add(a, b):\n    return a + b\nprint(add(3, 5))'},
+  {name:'دیکشنری', code:'person = {"name":"علی","age":25}\nfor k,v in person.items():\n    print(k,v)'},
+  {name:'کلاس', code:'class Car:\n    def __init__(self, brand):\n        self.brand = brand\nc = Car("BMW")\nprint(c.brand)'}
+ ],
+ mobile: [
+  {name:'سلام دنیا', code:'print("سلام دنیا!")'},
+  {name:'حلقه ساده', code:'for i in range(5):\n    print("عدد:", i)'},
+  {name:'جمع دو عدد', code:'a = int(input("عدد اول: "))\nb = int(input("عدد دوم: "))\nprint("جمع:", a+b)'},
+  {name:'رشته', code:'s = "PythonPro"\nprint(s.upper())\nprint(len(s))'},
+  {name:'لیست', code:'nums = [1,2,3]\nfor n in nums:\n    print(n)'}
+ ]
+};
+function loadSample(val){
+  if(!val) return;
+  const list = SAMPLES[currentDevice] || SAMPLES.desktop;
+  const s = list[Number(val)];
+  if(s) $('codeEditor').value = s.code;
+}
+function refreshSampleSelect(){
+  const sel = $('sampleSelect');
+  const list = SAMPLES[currentDevice] || SAMPLES.desktop;
+  sel.innerHTML = '<option value="">— نمونه کد (' + (currentDevice==='mobile'?'موبایل':'کامپیوتر') + ') —</option>' +
+    list.map((s,i)=>`<option value="${i}">${s.name}</option>`).join('');
+  sel.onchange = ()=>loadSample(sel.value);
+}
+
+/* ============================================================
+   GAMIFICATION
+   ============================================================ */
+const LEVELS = [
+  {min:0, name:'تازه‌کار'}, {min:50, name:'مبتدی'}, {min:150, name:'کاوشگر'},
+  {min:300, name:'برنامه‌نویس'}, {min:500, name:'کدنویس'}, {min:800, name:'حرفه‌ای'},
+  {min:1200, name:'استاد'}, {min:1800, name:'اسطوره'}, {min:2500, name:'افسانه'}, {min:3500, name:'خالق'}
+];
+function getLevelInfo(xp){
+  let lvl = 1, name = LEVELS[0].name;
+  for(let i = 0; i < LEVELS.length; i++){
+    if(xp >= LEVELS[i].min){ lvl = i+1; name = LEVELS[i].name; }
+  }
+  const next = LEVELS[lvl] ? LEVELS[lvl].min : null;
+  return {level: lvl, name, next, xp};
+}
+function updateXPUI(){
+  const u = getCurrentUser();
+  const pill = $('xpPill'), lvlPill = $('lvlPill'), xpText = $('xpText');
+  const streakPill = $('streakPill'), streakText = $('streakText');
+  if(!u){ pill.style.display='none'; streakPill.style.display='none'; return; }
+  pill.style.display = 'flex';
+  const info = getLevelInfo(u.xp || 0);
+  lvlPill.textContent = 'Lv.' + info.level;
+  xpText.textContent = (u.xp||0) + ' XP';
+  if((u.streak || 0) > 0){ streakPill.style.display = 'flex'; streakText.textContent = u.streak; }
+  else streakPill.style.display = 'none';
+}
+function addXP(amount, reason){
+  const u = getCurrentUser();
+  if(!u){ toast('برای ذخیره XP وارد شوید', 'warning'); return; }
+  const before = getLevelInfo(u.xp || 0).level;
+  u.xp = (u.xp || 0) + amount;
+  const after = getLevelInfo(u.xp).level;
+  saveUsers(); updateXPUI();
+  toast(`+${amount} XP (${reason})`, 'success');
+  if(after > before) toast(`🎉 سطح جدید: ${getLevelInfo(u.xp).name}!`, 'success');
+}
+function updateStreak(){
+  const u = getCurrentUser();
+  if(!u) return;
+  const today = new Date().toDateString();
+  const last = u.lastActiveDate || '';
+  if(last === today){ return; }
+  const y = new Date(Date.now() - 86400000).toDateString();
+  if(last === y) u.streak = (u.streak || 0) + 1;
+  else u.streak = 1;
+  u.lastActiveDate = today;
+  saveUsers(); updateXPUI();
+}
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+function renderStats(){
+  const total = LESSONS.length + CYBER.length;
+  const u = getCurrentUser();
+  const done = u ? Object.keys(u.progress||{}).length : 0;
+  const totalExamples = LESSONS.reduce((s,l)=> s + (l.examples?.length||0), 0);
+  $('statsGrid').innerHTML = `
+    <div class="glass stat"><div class="num">${total}</div><div class="lbl">درس</div></div>
+    <div class="glass stat"><div class="num">${PROJECTS.length}</div><div class="lbl">پروژه</div></div>
+    <div class="glass stat"><div class="num">${totalExamples}+</div><div class="lbl">مثال کد</div></div>
+    <div class="glass stat"><div class="num">${u?(u.xp||0):0}</div><div class="lbl">امتیاز XP</div></div>`;
+}
+function renderNextLesson(){
+  const u = getCurrentUser();
+  const box = $('nextLessonBox');
+  if(!u){
+    box.innerHTML = `<div class="glass" style="padding:20px;text-align:center">
+      <p>برای مشاهده درس بعدی، وارد شوید.</p>
+      <button class="btn primary" onclick="openAuthModal('login')">ورود</button></div>`;
+    return;
+  }
+  const next = LESSONS.find(l => !(u.progress && u.progress['L'+l.id]));
+  if(!next){
+    box.innerHTML = `<div class="glass" style="padding:20px;text-align:center">
+      <h3>🎉 همه درس‌ها را تکمیل کردید!</h3>
+      <p>آفرین! می‌توانید به پروژه‌ها یا Cyber Lab بروید.</p></div>`;
+    return;
+  }
+  box.innerHTML = `<div class="glass" style="padding:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+    <div class="lesson-num">${next.id}</div>
+    <div style="flex:1"><h3>${next.title}</h3><small style="color:var(--muted)">${next.desc}</small></div>
+    <button class="btn primary" onclick="openLesson(${next.id})">شروع →</button>
+  </div>`;
+}
+function renderLatest(){
+  $('latestLessons').innerHTML = LESSONS.slice(-6).reverse().map(l=>`
+    <div class="card" onclick="openLesson(${l.id})">
+      <span class="tag">${l.level}</span>
+      <h3 style="margin-top:8px">${l.title}</h3>
+      <p>${l.desc}</p>
+      <small style="color:var(--muted)">${l.examples?.length||0} مثال کد</small>
+    </div>`).join('');
+}
+function renderLessons(filter=''){
+  const f = filter.trim();
+  const list = LESSONS.filter(l=> !f || l.title.includes(f) || l.desc.includes(f));
+  const u = getCurrentUser();
+  $('lessonsList').innerHTML = list.length ? list.map(l=>{
+    const done = u && u.progress && u.progress['L'+l.id];
+    return `<div class="lesson-item ${done?'done':''}" onclick="openLesson(${l.id})">
+      <div class="lesson-num">${l.id}</div>
+      <div style="flex:1"><h4>${l.title}</h4><small>${l.level} • ${l.desc} • ${l.examples?.length||0} مثال</small></div>
+      ${done?'<span class="check">✓</span>':''}
+    </div>`;
+  }).join('') : '<p style="color:var(--muted)">نتیجه‌ای یافت نشد.</p>';
+}
+function isLessonLocked(id){
+  const u = getCurrentUser();
+  if(!u) return false;
+  if(id === 1) return false;
+  return !(u.progress && u.progress['L'+(id-1)]);
+}
+function renderPath(){
+  const u = getCurrentUser();
+  $('pathList').innerHTML = LESSONS.map(l=>{
+    const done = u && u.progress && u.progress['L'+l.id];
+    const locked = u && isLessonLocked(l.id);
+    return `<div class="path-node ${done?'done':''} ${locked?'locked':''}" onclick="${locked?'':`openLesson(${l.id})`}">
+      <div class="node-num">${done?'✓':l.id}</div>
+      <div style="flex:1"><h4>${l.title}</h4><small>${l.level} • ${l.examples?.length||0} مثال کد</small></div>
+      <div class="node-status">${done?'✅':(locked?'🔒':'▶')}</div>
+    </div>`;
+  }).join('');
+}
+function openLesson(id){
+  const l = LESSONS.find(x=>x.id===id);
+  if(!l) return;
+  if(isLessonLocked(id)){ toast('برای دسترسی، درس قبلی را تکمیل کنید', 'warning'); return; }
+  const u = getCurrentUser();
+  const done = u && u.progress && u.progress['L'+id];
+  const examplesHtml = (l.examples||[]).map((ex, idx)=>`
+    <div class="example-card">
+      <h4>${ex.title}</h4>
+      <pre class="code">${escapeHtml(ex.code)}</pre>
+      ${ex.explanation?`<p style="font-size:.84rem;color:var(--muted);margin-top:8px;white-space:pre-line">${escapeHtml(ex.explanation)}</p>`:''}
+      ${ex.output?`<div class="example-output">${escapeHtml(ex.output)}</div>`:''}
+      <div class="example-actions">
+        <button class="btn small primary" onclick="loadExampleCode(${l.id}, ${idx})">▶ اجرا</button>
+        <button class="btn small" onclick="copyText(exampleCode(${l.id}, ${idx}))">📋 کپی</button>
+      </div>
+    </div>
+  `).join('');
+  $('lessonDetail').innerHTML = `
+    <h2>${l.title}</h2>
+    <div style="margin:8px 0 14px"><span class="tag">${l.level}</span> ${done?'<span class="check">✓ تکمیل‌شده</span>':''}</div>
+    <p style="color:var(--muted)">${l.desc}</p>
+    ${l.content.map(c=>`
+      <div class="lesson-section">
+        <h3>${c.h}</h3>
+        ${c.p?`<p>${c.p}</p>`:''}
+        ${c.list?`<ul>${c.list.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+      </div>`).join('')}
+    <div class="lesson-section">
+      <h3>💻 مثال‌های کد کامل (${l.examples?.length||0} مثال)</h3>
+      <p style="font-size:.84rem;margin-bottom:8px;color:var(--muted)">
+        ⚠️ کد پایتون روی <b>موبایل و کامپیوتر یکسان</b> است. راهنمای اجرا در پایین درس.
+      </p>
+      ${examplesHtml}
+    </div>
+    <div class="lesson-section">
+      <h3>⚠️ اشتباهات رایج</h3>
+      <ul>${l.mistakes.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+    <div class="lesson-section">
+      <h3>💡 نکات مهم</h3>
+      <ul>${l.tips.map(x=>`<li>${x}</li>`).join('')}</ul>
+    </div>
+    <div class="lesson-section">
+      <h3>✏️ تمرین عملی</h3>
+      <p>${l.exercise}</p>
+    </div>
+    ${l.guide?`
+    <div class="lesson-section">
+      <h3>🎯 راهنمای اجرا روی دستگاه شما</h3>
+      <div class="device-guide">
+        <div class="guide-box ${currentDevice==='mobile'?'active':''}">
+          <h4>📱 موبایل</h4>
+          <ol>${l.guide.mobile.split('\n').map(x=>`<li>${x.replace(/^\d+\.\s*/,'')}</li>`).join('')}</ol>
+        </div>
+        <div class="guide-box ${currentDevice==='desktop'?'active':''}">
+          <h4>💻 کامپیوتر</h4>
+          <ol>${l.guide.desktop.split('\n').map(x=>`<li>${x.replace(/^\d+\.\s*/,'')}</li>`).join('')}</ol>
+        </div>
+      </div>
+    </div>`:''}
+    <div class="quiz">
+      <h3 style="color:var(--purple2);margin-bottom:10px">📊 آزمون پایان درس</h3>
+      <p style="font-weight:600;margin-bottom:10px">${l.quiz.q}</p>
+      <div id="quizBox"></div>
+    </div>`;
+  const box = $('quizBox');
+  l.quiz.opts.forEach((opt, i)=>{
+    const b = document.createElement('button');
+    b.className = 'quiz-option'; b.textContent = opt;
+    if(done){ b.disabled = true; if(i===l.quiz.ans) b.classList.add('correct'); }
+    else b.onclick = ()=>answerQuiz(id, i, l.quiz.ans);
+    box.appendChild(b);
+  });
+  if(done){
+    const msg = document.createElement('p');
+    msg.style.color = 'var(--green)'; msg.style.marginTop = '10px';
+    msg.textContent = '✅ این درس را تکمیل کرده‌اید!';
+    box.appendChild(msg);
+  }
+  go('lesson');
+}
+function exampleCode(lessonId, idx){
+  const l = LESSONS.find(x=>x.id===lessonId);
+  return l?.examples?.[idx]?.code || '';
+}
+function loadExampleCode(lessonId, idx){
+  const code = exampleCode(lessonId, idx);
+  if(!code) return;
+  $('codeEditor').value = code;
+  go('editor');
+  toast('مثال در محیط کد بارگذاری شد', 'success');
+}
+function answerQuiz(lessonId, picked, correct){
+  const box = $('quizBox');
+  box.querySelectorAll('.quiz-option').forEach((b, i)=>{
+    b.disabled = true;
+    if(i===correct) b.classList.add('correct');
+    else if(i===picked) b.classList.add('wrong');
+  });
+  if(picked === correct){
+    markComplete('L'+lessonId);
+    addXP(10, 'تکمیل درس');
+  } else {
+    toast('پاسخ اشتباه — دوباره تلاش کنید.', 'error');
+    setTimeout(()=>openLesson(lessonId), 1600);
+  }
+}
+function markComplete(key){
+  const u = getCurrentUser();
+  if(!u){ toast('برای ذخیره پیشرفت وارد شوید', 'warning'); return; }
+  if(!u.progress) u.progress = {};
+  u.progress[key] = true;
+  saveUsers();
+  updateStreak();
+  renderStats();
+  renderNextLesson();
+  renderPath();
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* ============================================================
+   CYBER RENDER
+   ============================================================ */
+function renderCyber(){
+  $('cyberList').innerHTML = CYBER.map(c=>`
+    <div class="card" onclick="openCyber(${c.id})">
+      <div style="font-size:1.4rem">🛡️</div>
+      <h3 style="margin-top:6px">${c.title}</h3>
+      <p>${c.desc}</p>
+    </div>`).join('');
+}
+function openCyber(id){
+  const c = CYBER.find(x=>x.id===id);
+  if(!c) return;
+  const examplesHtml = (c.examples||[]).map((ex, idx)=>`
+    <div class="example-card">
+      <h4>${ex.title}</h4>
+      <pre class="code">${escapeHtml(ex.code)}</pre>
+      ${ex.explanation?`<p style="font-size:.84rem;color:var(--muted);margin-top:8px">${escapeHtml(ex.explanation)}</p>`:''}
+      ${ex.output?`<div class="example-output">${escapeHtml(ex.output)}</div>`:''}
+      <div class="example-actions">
+        <button class="btn small primary" onclick="loadCyberExample(${c.id}, ${idx})">▶ اجرا</button>
+        <button class="btn small" onclick="copyText(cyberExampleCode(${c.id}, ${idx}))">📋 کپی</button>
+      </div>
+    </div>
+  `).join('');
+  $('cyberDetail').innerHTML = `
+    <h2>${c.title}</h2>
+    <p style="color:var(--muted);margin:10px 0">${c.desc}</p>
+    ${c.content.map(x=>`
+      <div class="lesson-section">
+        <h3>${x.h}</h3>
+        ${x.p?`<p>${x.p}</p>`:''}
+        ${x.list?`<ul>${x.list.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}
+      </div>`).join('')}
+    <div class="lesson-section">
+      <h3>💻 مثال‌های کد (${c.examples?.length||0} مثال)</h3>
+      ${examplesHtml}
+    </div>
+    <div class="lesson-section"><h3>🎯 تمرین امن</h3><p>${c.exercise}</p></div>
+    ${c.guide?`
+    <div class="lesson-section">
+      <h3>🎯 راهنمای اجرا روی دستگاه شما</h3>
+      <div class="device-guide">
+        <div class="guide-box ${currentDevice==='mobile'?'active':''}">
+          <h4>📱 موبایل</h4>
+          <ol>${c.guide.mobile.split('\n').map(x=>`<li>${x.replace(/^\d+\.\s*/,'')}</li>`).join('')}</ol>
+        </div>
+        <div class="guide-box ${currentDevice==='desktop'?'active':''}">
+          <h4>💻 کامپیوتر</h4>
+          <ol>${c.guide.desktop.split('\n').map(x=>`<li>${x.replace(/^\d+\.\s*/,'')}</li>`).join('')}</ol>
+        </div>
+      </div>
+    </div>`:''}
+    <div class="quiz">
+      <h3 style="color:var(--purple2);margin-bottom:10px">📊 آزمون</h3>
+      <p style="font-weight:600;margin-bottom:10px">${c.quiz.q}</p>
+      <div id="cyberQuizBox"></div>
+    </div>
+    <p style="color:var(--muted);font-size:.8rem;margin-top:18px;padding:12px;border:1px dashed var(--border);border-radius:10px">
+      ⚠️ تمام آزمایش‌ها فقط در محیط آزمایشگاهی محلی یا سیستم‌های دارای مجوز صریح.
+    </p>`;
+  const box = $('cyberQuizBox');
+  c.quiz.opts.forEach((opt, i)=>{
+    const b = document.createElement('button');
+    b.className = 'quiz-option'; b.textContent = opt;
+    b.onclick = ()=>{
+      box.querySelectorAll('.quiz-option').forEach((x,j)=>{
+        x.disabled = true;
+        if(j===c.quiz.ans) x.classList.add('correct');
+        else if(j===i) x.classList.add('wrong');
+      });
+      if(i===c.quiz.ans){ markComplete('C'+id); addXP(15, 'آزمون امنیت'); }
+      else toast('پاسخ اشتباه', 'error');
+    };
+    box.appendChild(b);
+  });
+  go('cyberDetail');
+}
+function cyberExampleCode(cyberId, idx){
+  const c = CYBER.find(x=>x.id===cyberId);
+  return c?.examples?.[idx]?.code || '';
+}
+function loadCyberExample(cyberId, idx){
+  const code = cyberExampleCode(cyberId, idx);
+  if(!code) return;
+  $('codeEditor').value = code;
+  go('editor');
+  toast('مثال امنیتی بارگذاری شد', 'success');
+}
+
+/* ============================================================
+   PROJECTS RENDER
+   ============================================================ */
+function renderProjects(){
+  $('projectsList').innerHTML = PROJECTS.map(p=>`
+    <div class="card">
+      <h3>🧩 ${p.title}</h3>
+      <p style="margin:8px 0">${p.desc}</p>
+      <button class="btn small primary" onclick="openProject(${p.id})">مشاهده کد</button>
+    </div>`).join('');
+}
+function openProject(id){
+  const p = PROJECTS.find(x=>x.id===id);
+  if(!p) return;
+  showModal(`
+    <h2>🧩 ${p.title}</h2>
+    <p style="color:var(--muted);margin:10px 0">${p.desc}</p>
+    <pre class="code">${escapeHtml(p.code)}</pre>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:10px">📌 ${p.run}</p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" onclick="loadProjectCode(${p.id})">▶ اجرا در محیط کد</button>
+      <button class="btn" onclick="copyText(${JSON.stringify(p.code).slice(1,-1)})">📋 کپی</button>
+      <button class="btn" onclick="closeModal()">بستن</button>
+    </div>`);
+}
+function loadProjectCode(id){
+  const p = PROJECTS.find(x=>x.id===id);
+  if(!p) return;
+  $('codeEditor').value = p.code;
+  closeModal(); go('editor'); toast('کد پروژه بارگذاری شد', 'success');
+}
+
+/* ============================================================
+   CODE RUNNERS
+   ============================================================ */
+async function runCodeReal(){
+  const code = $('codeEditor').value;
+  const out = $('codeOutput');
+  out.textContent = '⏳ در حال اجرا در سرور ایزوله...';
+  if(currentDevice === 'mobile'){
+    const longLines = code.split('\n').filter(l=>l.length > 79);
+    if(longLines.length > 0){
+      toast(`${longLines.length} خط بلندتر از ۷۹ کاراکتر — در موبایل بهتر است کوتاه‌تر شود`, 'warning');
+    }
+  }
+  try {
+    const res = await fetch('https://emkc.org/api/v2/piston/execute', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        language: 'python', version: '3.10.0',
+        files: [{ content: code }], stdin: ''
+      })
+    });
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const output = (data.run?.output || '') + (data.run?.stderr ? '\n⚠️ ' + data.run.stderr : '');
+    out.textContent = output.trim() || '(بدون خروجی)';
+    if(data.run?.stderr) toast('کد با خطا اجرا شد', 'error');
+    else toast('اجرا موفق بود!', 'success');
+  } catch(e){
+    out.textContent = '⚠️ خطا: ' + e.message + '\n\nاز دکمه «اجرا (محلی)» استفاده کنید.';
+    toast('اتصال به Piston ممکن نشد', 'error');
+  }
+}
+function runCodeLocal(){
+  const code = $('codeEditor').value;
+  try {
+    $('codeOutput').textContent = miniPython(code) || '(بدون خروجی)';
+    toast('اجرا در مرورگر', 'success');
+  } catch(e){ $('codeOutput').textContent = '⚠️ خطا: ' + e.message; }
+}
+function clearCode(){ $('codeEditor').value=''; $('codeOutput').textContent='// پاک شد'; }
+function copyCode(){ copyText($('codeEditor').value); }
+function copyText(t){
+  navigator.clipboard?.writeText(t).then(()=>toast('کپی شد!', 'success')).catch(()=>toast('کپی ناموفق', 'error'));
+}
+
+/* ============================================================
+   MINI PYTHON (local fallback)
+   ============================================================ */
+function miniPython(src){
+  const lines = src.split('\n').map(l=>l.replace(/\t/g,'    '));
+  let out = [];
+  const funcs = {};
+  const builtins = {
+    print: (...a)=>out.push(a.map(x=>fmt(x)).join(' ')),
+    len: (x)=> x.length ?? Object.keys(x).length,
+    sum: (a)=> a.reduce((s,x)=>s+x, 0),
+    int: (x)=> parseInt(x), float: (x)=> parseFloat(x), str: (x)=> String(x),
+    type: (x)=> typeof x === 'number' ? (Number.isInteger(x)?'int':'float') : typeof x,
+    range: (...a)=> {
+      if(a.length===1) return Array.from({length:a[0]}, (_,i)=>i);
+      if(a.length===2) return Array.from({length:a[1]-a[0]}, (_,i)=>i+a[0]);
+      return Array.from({length:Math.ceil((a[1]-a[0])/a[2])}, (_,i)=>a[0]+i*a[2]);
+    },
+    list: (x)=> Array.from(x), abs: Math.abs, max: Math.max, min: Math.min,
+    round: Math.round, sorted: (a)=> [...a].sort((x,y)=>x-y),
+  };
+  function fmt(x){
+    if(typeof x === 'string') return x;
+    if(Array.isArray(x)) return '[' + x.map(v=>typeof v==='string'?`'${v}'`:String(v)).join(', ') + ']';
+    if(typeof x === 'object' && x !== null) return JSON.stringify(x);
+    return String(x);
+  }
+  function evalExpr(expr, scope){
+    let s = expr.trim();
+    s = s.replace(/\bf(["'])(.*?)\1/g, (m, q, inner)=> '`' + inner.replace(/\{([^}]+)\}/g, (_, e)=>'${' + e + '}') + '`');
+    s = s.replace(/\bTrue\b/g,'true').replace(/\bFalse\b/g,'false').replace(/\bNone\b/g,'null');
+    s = s.replace(/(\w+|\d+|\))\s*\/\/\s*(\w+|\d+|\()/g, 'Math.floor($1/$2)');
+    s = s.replace(/(\w+|\d+|\))\s*\*\*\s*(\w+|\d+)/g, 'Math.pow($1,$2)');
+    s = s.replace(/(\S+)\s+in\s+(\S+)/g, '$2.includes($1)');
+    const keys = Object.keys(scope).sort((a,b)=>b.length-a.length);
+    keys.forEach(k=>{ s = s.replace(new RegExp('\\b'+k+'\\b','g'), 'V_'+k); });
+    s = s.replace(/\b(V_\w+)\.(\w+)\(/g, (m, v, method)=>{
+      const map = { upper:'.toUpperCase()', lower:'.toLowerCase()', strip:'.trim()',
+        replace:'.replace', split:'.split', join:'.join', append:'.push',
+        sort:'.sort', reverse:'.reverse' };
+      return v + (map[method] || '.'+method) + '(';
+    });
+    s = s.replace(/\b(print|len|sum|int|float|str|type|range|list|abs|max|min|round|sorted)\s*\(/g, '__b("$1", ');
+    s = s.replace(/__b\("(\w+)",\s*\)/g, '__b("$1")');
+    const argNames = Object.keys(scope);
+    const __b = (name, ...args)=>{
+      if(builtins[name]) return builtins[name](...args);
+      if(scope[name] !== undefined) return scope[name](...args);
+      throw new Error('تابع ناشناخته: '+name);
+    };
+    const V = {};
+    argNames.forEach(k=> V['V_'+k] = scope[k]);
+    try {
+      const fn = new Function('__b','V','with(V){ return ' + s + '; }');
+      return fn(__b, V);
+    } catch(e){ throw new Error('خطای عبارت: ' + expr); }
+  }
+  function execBlock(blockLines, startIdx, scope){
+    let i = startIdx;
+    while(i < blockLines.length){
+      const line = blockLines[i].trim();
+      if(!line || line.startsWith('#')){ i++; continue; }
+      if(line.startsWith('print') || /^[a-zA-Z_]\w*\s*\(/.test(line)){
+        try {
+          const m = line.match(/^([a-zA-Z_]\w*)\s*\((.*)\)\s*$/);
+          if(m){
+            const args = splitArgs(m[2]).map(a=>evalExpr(a, scope));
+            if(builtins[m[1]]) builtins[m[1]](...args);
+            else if(funcs[m[1]]) callUserFunc(m[1], args, scope);
+            else evalExpr(line, scope);
+          } else evalExpr(line, scope);
+        } catch(e){ out.push('⚠️ ' + e.message); }
+        i++; continue;
+      }
+      const assign = line.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+      if(assign && !line.includes('==')){
+        try { scope[assign[1]] = evalExpr(assign[2], scope); } catch(e){ out.push('⚠️ ' + e.message); }
+        i++; continue;
+      }
+      if(line.startsWith('if ')){
+        const cond = line.slice(3).replace(/:$/,'');
+        const br = findBlock(blockLines, i);
+        const c = evalExpr(cond, scope);
+        if(c) execBlock(br.block, 0, scope);
+        i = br.end;
+        while(i < blockLines.length && (blockLines[i].trim().startsWith('elif ') || blockLines[i].trim() === 'else:')){
+          const l = blockLines[i].trim();
+          const b2 = findBlock(blockLines, i);
+          if(l === 'else:'){ if(!c) execBlock(b2.block, 0, scope); i = b2.end; break; }
+          const c2 = evalExpr(l.slice(5).replace(/:$/,''), scope);
+          if(!c && c2) execBlock(b2.block, 0, scope);
+          i = b2.end; if(c || c2) break;
+        }
+        continue;
+      }
+      if(line.startsWith('for ')){
+        const m = line.match(/for\s+(\w+)\s+in\s+(.+):/);
+        if(!m){ i++; continue; }
+        const br = findBlock(blockLines, i);
+        try {
+          const it = evalExpr(m[2], scope);
+          for(const val of it){
+            const s2 = Object.assign({}, scope, {[m[1]]: val});
+            execBlock(br.block, 0, s2);
+            Object.keys(s2).forEach(k=>{ if(s2[k] !== scope[k]) scope[k] = s2[k]; });
+          }
+        } catch(e){ out.push('⚠️ ' + e.message); }
+        i = br.end; continue;
+      }
+      if(line.startsWith('while ')){
+        const cond = line.slice(6).replace(/:$/,'');
+        const br = findBlock(blockLines, i);
+        let g = 0;
+        try {
+          while(evalExpr(cond, scope)){
+            execBlock(br.block, 0, scope);
+            g++; if(g > 10000) throw new Error('حلقه بی‌پایان');
+          }
+        } catch(e){ out.push('⚠️ ' + e.message); }
+        i = br.end; continue;
+      }
+      if(line.startsWith('def ')){
+        const m = line.match(/def\s+(\w+)\s*\(([^)]*)\):/);
+        if(m){
+          const params = m[2].split(',').map(s=>s.trim().split('=')[0]).filter(Boolean);
+          const br = findBlock(blockLines, i);
+          funcs[m[1]] = {params, body: br.block};
+          i = br.end; continue;
+        }
+      }
+      if(line === 'break') break;
+      if(line === 'continue'){ i++; continue; }
+      i++;
+    }
+  }
+  function findBlock(lines, startIdx){
+    const base = lines[startIdx].match(/^(\s*)/)[1].length;
+    const block = []; let i = startIdx + 1;
+    while(i < lines.length){
+      const l = lines[i];
+      if(!l.trim()){ i++; continue; }
+      if(l.match(/^(\s*)/)[1].length <= base) break;
+      block.push(l); i++;
+    }
+    return {block, end: i};
+  }
+  function splitArgs(str){
+    if(!str.trim()) return [];
+    const res = []; let d = 0, cur = '';
+    for(const ch of str){
+      if(ch === ',' && d === 0){ res.push(cur); cur = ''; }
+      else { if('([{'.includes(ch)) d++; if(')]}'.includes(ch)) d--; cur += ch; }
+    }
+    if(cur.trim()) res.push(cur);
+    return res;
+  }
+  function callUserFunc(name, args, scope){
+    const f = funcs[name];
+    if(!f) throw new Error('تابع ناشناخته: ' + name);
+    const s2 = Object.assign({}, scope);
+    f.params.forEach((p, i)=> s2[p] = args[i]);
+    execBlock(f.body, 0, s2);
+  }
+  execBlock(lines, 0, {});
+  return out.join('\n');
+}
+
+/* ============================================================
+   AUTH
+   ============================================================ */
+async function hashPassword(pw, salt){
+  const data = new TextEncoder().encode(salt + ':' + pw);
+  const buf = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function getUsers(){ return store.get('pp_users', []); }
+function saveUsers(){ store.set('pp_users', users); }
+let users = getUsers();
+let currentUser = store.get('pp_current', null);
+function getCurrentUser(){
+  if(!currentUser) return null;
+  return users.find(u=>u.username === currentUser) || null;
+}
+function updateUserBtn(){
+  const u = getCurrentUser();
+  $('adminNav').style.display = (u && u.isAdmin) ? 'inline-block' : 'none';
+  updateXPUI();
+}
+$('userBtn').onclick = ()=>{
+  if(getCurrentUser()) go('profile'); else openAuthModal('login');
+};
+function openAuthModal(mode){
+  if(mode === 'login'){
+    showModal(`
+      <h2 style="margin-bottom:14px">ورود</h2>
+      <div class="field"><label>نام کاربری</label><input id="loginUser"></div>
+      <div class="field"><label>رمز عبور</label><input id="loginPass" type="password"></div>
+      <button class="btn primary" onclick="doLogin()">ورود</button>
+      <button class="btn" onclick="openAuthModal('register')">حساب ندارم</button>
+      <button class="btn small" onclick="closeModal()">بستن</button>`);
+  } else {
+    showModal(`
+      <h2 style="margin-bottom:14px">ثبت‌نام</h2>
+      <div class="field"><label>نام کاربری</label><input id="regUser"></div>
+      <div class="field"><label>رمز عبور (حداقل ۶)</label><input id="regPass" type="password"></div>
+      <div class="field"><label>تکرار رمز</label><input id="regPass2" type="password"></div>
+      <button class="btn primary" onclick="doRegister()">ثبت‌نام</button>
+      <button class="btn" onclick="openAuthModal('login')">قبلاً دارم</button>
+      <button class="btn small" onclick="closeModal()">بستن</button>`);
+  }
+}
+async function doRegister(){
+  const u = $('regUser').value.trim();
+  const p = $('regPass').value, p2 = $('regPass2').value;
+  if(u.length < 3 || u.length > 20){ toast('نام کاربری ۳ تا ۲۰ کاراکتر', 'warning'); return; }
+  if(p.length < 6){ toast('رمز حداقل ۶ کاراکتر', 'warning'); return; }
+  if(p !== p2){ toast('رمز یکسان نیست', 'error'); return; }
+  if(users.some(x=>x.username === u)){ toast('نام کاربری تکراری', 'error'); return; }
+  const salt = Math.random().toString(36).slice(2, 12);
+  const hashed = await hashPassword(p, salt);
+  users.push({username:u, salt, hash:hashed, isAdmin:false, progress:{}, xp:0, streak:0, createdAt:Date.now()});
+  saveUsers();
+  currentUser = u; store.set('pp_current', u);
+  updateUserBtn(); closeModal();
+  toast('ثبت‌نام موفق! خوش آمدید 🎉', 'success');
+  renderStats(); renderNextLesson();
+}
+async function doLogin(){
+  const u = $('loginUser').value.trim(), p = $('loginPass').value;
+  if(u === 'admin' && p === 'PP-Admin-2024'){
+    let admin = users.find(x=>x.username === 'admin');
+    if(!admin){
+      const salt = 'admin_salt_pp';
+      admin = {username:'admin', salt, hash: await hashPassword('PP-Admin-2024', salt), isAdmin:true, progress:{}, xp:0, streak:0, createdAt:Date.now()};
+      users.push(admin); saveUsers();
+    }
+    currentUser = 'admin'; store.set('pp_current', 'admin');
+    updateUserBtn(); closeModal(); toast('ورود مدیر موفق!', 'success'); go('admin'); return;
+  }
+  const user = users.find(x=>x.username === u);
+  if(!user){ toast('کاربر پیدا نشد', 'error'); return; }
+  const h = await hashPassword(p, user.salt);
+  if(h !== user.hash){ toast('رمز اشتباه', 'error'); return; }
+  currentUser = u; store.set('pp_current', u);
+  updateUserBtn(); closeModal(); toast('ورود موفق!', 'success'); renderStats(); renderNextLesson();
+}
+function logout(){
+  currentUser = null; store.set('pp_current', null);
+  updateUserBtn(); closeModal(); toast('خارج شدید', 'info'); go('home');
+}
+
+/* ============================================================
+   PROFILE
+   ============================================================ */
+function renderProfile(){
+  const u = getCurrentUser();
+  if(!u){
+    $('profileContent').innerHTML = `<div class="glass" style="padding:30px;text-align:center">
+      <p>برای مشاهده پروفایل وارد شوید.</p>
+      <button class="btn primary" onclick="openAuthModal('login')">ورود / ثبت‌نام</button></div>`;
+    return;
+  }
+  const total = LESSONS.length;
+  const done = Object.keys(u.progress||{}).filter(k=>k.startsWith('L')).length;
+  const pct = Math.round(done/total*100);
+  const info = getLevelInfo(u.xp||0);
+  const badges = [
+    {name:'شروع سفر', icon:'🚀', unlocked: done >= 1},
+    {name:'مبتدی', icon:'🌱', unlocked: done >= 5},
+    {name:'متوسط', icon:'⚡', unlocked: done >= 12},
+    {name:'حرفه‌ای', icon:'🏆', unlocked: done >= 20},
+    {name:'استاد', icon:'👑', unlocked: done >= 29},
+    {name:'امنیت‌شناس', icon:'🛡️', unlocked: Object.keys(u.progress||{}).some(k=>k.startsWith('C'))},
+  ];
+  $('profileContent').innerHTML = `
+    <div class="glass" style="padding:24px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <span class="pp-logo avatar-size" data-logo></span>
+        <div style="flex:1">
+          <h3>${u.username} ${u.isAdmin?'<span class="tag">مدیر</span>':''}</h3>
+          <p style="color:var(--muted);font-size:.85rem">سطح ${info.level}: ${info.name} • ${u.xp||0} XP</p>
+        </div>
+        <button class="btn danger small" onclick="logout()">خروج</button>
+      </div>
+      <div style="margin-top:18px">
+        <div style="display:flex;justify-content:space-between;font-size:.85rem">
+          <span>پیشرفت درسی</span><span>${pct}% (${done}/${total})</span>
+        </div>
+        <div class="progress-bar"><i style="width:${pct}%"></i></div>
+      </div>
+      ${info.next ? `<div style="margin-top:10px;font-size:.8rem;color:var(--muted)">
+        تا سطح بعدی: ${info.next - (u.xp||0)} XP
+      </div>`:''}
+    </div>
+    <div class="glass" style="padding:24px">
+      <h3 style="margin-bottom:14px">🏅 نشان‌ها</h3>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        ${badges.map(b=>`
+          <div class="badge ${b.unlocked?'':'locked'}">
+            <span class="icon">${b.icon}</span><span>${b.name}</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  injectLogos();
+}
+
+/* ============================================================
+   ADMIN
+   ============================================================ */
+function renderAdmin(){
+  const u = getCurrentUser();
+  if(!u || !u.isAdmin){
+    $('adminContent').innerHTML = `<div class="glass" style="padding:30px;text-align:center">
+      <p>دسترسی فقط برای مدیر تأییدشده.</p>
+      <button class="btn primary" onclick="openAuthModal('login')">ورود</button></div>`;
+    return;
+  }
+  $('adminContent').innerHTML = `
+    <div class="admin-tabs">
+      <button class="active" onclick="adminTab('stats', this)">آمار</button>
+      <button onclick="adminTab('lessons', this)">آموزش‌ها</button>
+      <button onclick="adminTab('users', this)">کاربران</button>
+      <button onclick="adminTab('messages', this)">پیام‌ها</button>
+    </div>
+    <div id="adminBody"></div>`;
+  adminTab('stats');
+}
+function adminTab(t, btn){
+  if(btn){ document.querySelectorAll('.admin-tabs button').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); }
+  const u = getCurrentUser();
+  if(!u?.isAdmin) return;
+  const body = $('adminBody');
+  if(t === 'stats'){
+    const msgs = store.get('pp_messages', []);
+    body.innerHTML = `<div class="grid g4">
+      <div class="glass stat"><div class="num">${LESSONS.length}</div><div class="lbl">درس پایتون</div></div>
+      <div class="glass stat"><div class="num">${CYBER.length}</div><div class="lbl">درس امنیتی</div></div>
+      <div class="glass stat"><div class="num">${PROJECTS.length}</div><div class="lbl">پروژه</div></div>
+      <div class="glass stat"><div class="num">${users.length}</div><div class="lbl">کاربر</div></div>
+      <div class="glass stat"><div class="num">${msgs.length}</div><div class="lbl">پیام</div></div>
+    </div>`;
+  } else if(t === 'lessons'){
+    body.innerHTML = `<div class="glass" style="padding:18px">
+      <table><thead><tr><th>#</th><th>عنوان</th><th>سطح</th><th>مثال</th><th>عملیات</th></tr></thead>
+      <tbody>${LESSONS.map(l=>`<tr><td>${l.id}</td><td>${l.title}</td><td>${l.level}</td><td>${l.examples?.length||0}</td>
+        <td><button class="btn small" onclick="openLesson(${l.id})">مشاهده</button></td></tr>`).join('')}</tbody></table>
+    </div>`;
+  } else if(t === 'users'){
+    body.innerHTML = `<div class="glass" style="padding:18px">
+      <table><thead><tr><th>نام کاربری</th><th>XP</th><th>سطح</th><th>نوع</th></tr></thead>
+      <tbody>${users.map(u=>{
+        const info = getLevelInfo(u.xp||0);
+        return `<tr><td>${u.username}</td><td>${u.xp||0}</td><td>${info.level}</td><td>${u.isAdmin?'مدیر':'کاربر'}</td></tr>`;
+      }).join('')}</tbody></table>
+    </div>`;
+  } else if(t === 'messages'){
+    const msgs = store.get('pp_messages', []);
+    body.innerHTML = msgs.length ? msgs.map(m=>`
+      <div class="glass" style="padding:16px;margin-bottom:10px">
+        <strong>${m.name}</strong> <small style="color:var(--muted)">${m.email}</small>
+        <p style="margin-top:6px">${m.msg}</p>
+        <small style="color:var(--muted)">${new Date(m.time).toLocaleString('fa-IR')}</small>
+      </div>`).join('') : '<p style="color:var(--muted)">پیامی نیست.</p>';
+  }
+}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+function sendMessage(){
+  const name = $('cName').value.trim(), email = $('cEmail').value.trim(), msg = $('cMsg').value.trim();
+  if(!name || !msg){ toast('نام و پیام الزامی', 'warning'); return; }
+  const messages = store.get('pp_messages', []);
+  messages.push({name, email, msg, time:Date.now()});
+  store.set('pp_messages', messages);
+  $('cName').value=''; $('cEmail').value=''; $('cMsg').value='';
+  toast('پیام ارسال شد. متشکریم!', 'success');
+}
+
+/* ============================================================
+   MODAL + INIT
+   ============================================================ */
+function showModal(html){ $('modalContent').innerHTML = html; $('modalOverlay').classList.add('open'); }
+function closeModal(){ $('modalOverlay').classList.remove('open'); }
+$('modalOverlay').onclick = (e)=>{ if(e.target === $('modalOverlay')) closeModal(); };
+
+function init(){
+  injectLogos();
+  refreshSampleSelect();
+  updateDeviceUI();
+  renderStats();
+  renderNextLesson();
+  renderLatest();
+  renderLessons();
+  renderCyber();
+  renderProjects();
+  updateUserBtn();
+  if(getCurrentUser()) updateStreak();
+  $('learnSearch').addEventListener('input', e=> renderLessons(e.target.value));
+}
+init();
+</script>
+</body>
+</html>
