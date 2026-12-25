@@ -2205,5 +2205,219 @@ function init(){
 }
 init();
 </script>
+  
+<script>
+const API_BASE = "https://pythonpro-api.onrender.com";
+
+async function pythonProAPI(path, method = "GET", data = null) {
+  const token = sessionStorage.getItem("pythonpro_token");
+
+  const headers = {
+    "Content-Type": "application/json"
+  };
+
+  if (token) {
+    headers.Authorization = "Bearer " + token;
+  }
+
+  const response = await fetch(API_BASE + path, {
+    method,
+    headers,
+    body: data ? JSON.stringify(data) : null
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.detail || "خطا در ارتباط با سرور");
+  }
+
+  return result;
+}
+
+// ثبت نام
+async function registerUser(username, email, password) {
+  return await pythonProAPI("/auth/register", "POST", {
+    username,
+    email,
+    password
+  });
+}
+
+// ورود
+async function loginUser(email, password) {
+  const result = await pythonProAPI("/auth/login", "POST", {
+    email,
+    password
+  });
+
+  sessionStorage.setItem("pythonpro_token", result.access_token);
+  return result;
+}
+
+// دریافت پروفایل
+async function getProfile() {
+  return await pythonProAPI("/me");
+}
+
+// دریافت پیشرفت
+async function getProgress() {
+  return await pythonProAPI("/progress");
+}
+
+// ذخیره پیشرفت
+async function saveProgress(progressData) {
+  return await pythonProAPI("/progress", "PUT", progressData);
+}
+
+// خروج
+function logoutUser() {
+  sessionStorage.removeItem("pythonpro_token");
+}
+</script>
+</body>
+
+<script>
+const API_BASE = "https://pythonpro-api.onrender.com";
+
+async function pythonProAPI(path, method = "GET", data = null) {
+  const token = sessionStorage.getItem("pythonpro_token");
+
+  const headers = {
+    "Content-Type": "application/json"
+  };
+
+  if (token) {
+    headers.Authorization = "Bearer " + token;
+  }
+
+  const response = await fetch(API_BASE + path, {
+    method,
+    headers,
+    body: data ? JSON.stringify(data) : null
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.detail || "خطا در ارتباط با سرور");
+  }
+
+  return result;
+}
+
+// ثبت نام
+async function registerUser(username, email, password) {
+  return await pythonProAPI("/auth/register", "POST", {
+    username,
+    email,
+    password
+  });
+}
+
+// ورود
+async function loginUser(email, password) {
+  const result = await pythonProAPI("/auth/login", "POST", {
+    email,
+    password
+  });
+
+  sessionStorage.setItem("pythonpro_token", result.access_token);
+  return result;
+}
+
+// دریافت پروفایل
+async function getProfile() {
+  return await pythonProAPI("/me");
+}
+
+// دریافت پیشرفت
+async function getProgress() {
+  return await pythonProAPI("/progress");
+}
+
+// ذخیره پیشرفت
+async function saveProgress(progressData) {
+  return await pythonProAPI("/progress", "PUT", progressData);
+}
+
+// خروج
+function logoutUser() {
+  sessionStorage.removeItem("pythonpro_token");
+}
+</script>
+</body>
+
+<script>
+const API_BASE = "https://pythonpro-api.onrender.com";
+
+async function pythonProAPI(path, method = "GET", data = null) {
+  const token = sessionStorage.getItem("pythonpro_token");
+
+  const headers = {
+    "Content-Type": "application/json"
+  };
+
+  if (token) {
+    headers.Authorization = "Bearer " + token;
+  }
+
+  const response = await fetch(API_BASE + path, {
+    method,
+    headers,
+    body: data ? JSON.stringify(data) : null
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.detail || "خطا در ارتباط با سرور");
+  }
+
+  return result;
+}
+
+// ثبت نام
+async function registerUser(username, email, password) {
+  return await pythonProAPI("/auth/register", "POST", {
+    username,
+    email,
+    password
+  });
+}
+
+// ورود
+async function loginUser(email, password) {
+  const result = await pythonProAPI("/auth/login", "POST", {
+    email,
+    password
+  });
+
+  sessionStorage.setItem("pythonpro_token", result.access_token);
+  return result;
+}
+
+// دریافت پروفایل
+async function getProfile() {
+  return await pythonProAPI("/me");
+}
+
+// دریافت پیشرفت
+async function getProgress() {
+  return await pythonProAPI("/progress");
+}
+
+// ذخیره پیشرفت
+async function saveProgress(progressData) {
+  return await pythonProAPI("/progress", "PUT", progressData);
+}
+
+// خروج
+function logoutUser() {
+  sessionStorage.removeItem("pythonpro_token");
+}
+</script>
+</body>
+
 </body>
 </html>
